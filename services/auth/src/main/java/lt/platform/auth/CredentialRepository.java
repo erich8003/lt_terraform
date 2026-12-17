@@ -1,9 +1,0 @@
-package lt.platform.auth;
-
-import java.util.Optional;
-import java.util.UUID;
-import org.springframework.data.jpa.repository.JpaRepository;
-
-public interface CredentialRepository extends JpaRepository<Credential, UUID> {
-    Optional<Credential> findByEmail(String email);
-}

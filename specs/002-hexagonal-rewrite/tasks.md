@@ -68,11 +68,11 @@ description: "Tareas de la reescritura hexagonal + SOLID"
 
 ### 3.5 auth
 
-- [ ] T030 [US2] Crear `auth/domain/Credential.java` en `services/auth/src/main/java/lt/platform/auth/domain/`
-- [ ] T031 [P] [US2] Puertos en `auth/application/port/`: `CredentialRepository`, `PasswordHasher`, `TokenIssuer`, `UserEvents`; casos de uso `RegisterUser` (409 duplicado, publica `user.registered`) y `Login` (mensaje genérico ante fallo)
-- [ ] T032 [US2] Adaptadores: `auth/adapter/out/persistence/` (entidad JPA + mapeo), `auth/adapter/out/security/BCryptPasswordHasher.java` y `JwtTokenIssuer.java` (RS256, iss `lt-auth`, aud `lt-api`, 900 s), `auth/adapter/out/events/SnsUserEvents.java`
-- [ ] T033 [US2] Mover `AuthController` y DTO a `auth/adapter/in/web/` y la siembra del admin a `auth/adapter/in/config/` (mismas rutas y JSON)
-- [ ] T034 [P] [US2] Pruebas sin Spring de `RegisterUser` y `Login` con dobles (duplicado, credencial inválida sin revelar cuál campo falló); adaptar `AuthApiTest`; eliminar clases antiguas; `mvn test` del módulo
+- [X] T030 [US2] Crear `auth/domain/Credential.java` en `services/auth/src/main/java/lt/platform/auth/domain/`
+- [X] T031 [P] [US2] Puertos en `auth/application/port/`: `CredentialRepository`, `PasswordHasher`, `TokenIssuer`, `UserEvents`; casos de uso `RegisterUser` (409 duplicado, publica `user.registered`) y `Login` (mensaje genérico ante fallo)
+- [X] T032 [US2] Adaptadores: `auth/adapter/out/persistence/` (entidad JPA + mapeo), `auth/adapter/out/security/BCryptPasswordHasher.java` y `JwtTokenIssuer.java` (RS256, iss `lt-auth`, aud `lt-api`, 900 s), `auth/adapter/out/events/SnsUserEvents.java`
+- [X] T033 [US2] Mover `AuthController` y DTO a `auth/adapter/in/web/` y la siembra del admin a `auth/adapter/in/config/` (mismas rutas y JSON)
+- [X] T034 [P] [US2] Pruebas sin Spring de `RegisterUser` y `Login` con dobles (duplicado, credencial inválida sin revelar cuál campo falló); adaptar `AuthApiTest`; eliminar clases antiguas; `mvn test` del módulo
 
 ### 3.6 order
 
