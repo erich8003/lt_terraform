@@ -43,7 +43,6 @@ locals {
   # Verifica la audiencia sobre un token ya validado por el plugin jwt (que corre antes que
   # post-function). La firma, el emisor (clave del consumidor = claim iss) y exp los valida jwt.
   aud_check_lua = <<-LUA
-    local cjson = require "cjson.safe"
     local header = kong.request.get_header("authorization") or ""
     local token = header:match("^[Bb]earer%s+(.+)$")
     local payload_b64 = token and token:match("^[^.]+%.([^.]+)%.")
@@ -53,14 +52,13 @@ locals {
     if not payload_b64 then return deny() end
     payload_b64 = payload_b64:gsub("-", "+"):gsub("_", "/")
     payload_b64 = payload_b64 .. string.rep("=", (4 - #payload_b64 % 4) % 4)
-    local payload = cjson.decode(ngx.decode_base64(payload_b64) or "")
+    local payload = ngx.decode_base64(payload_b64)
     if not payload then return deny() end
-    local aud = payload.aud
-    local ok = (aud == "${var.jwt_audience}")
-    if type(aud) == "table" then
-      for _, a in ipairs(aud) do if a == "${var.jwt_audience}" then ok = true end end
-    end
-    if not ok or payload.iss ~= "${var.jwt_issuer}" then return deny() end
+    -- Sin cjson (el sandbox de Kong no lo permite): búsqueda literal sobre el payload ya autenticado
+    local aud_ok = payload:find('"aud":"${var.jwt_audience}"', 1, true)
+      or payload:find('"aud":["${var.jwt_audience}"', 1, true)
+    local iss_ok = payload:find('"iss":"${var.jwt_issuer}"', 1, true)
+    if not (aud_ok and iss_ok) then return deny() end
   LUA
 
   kong_config = {

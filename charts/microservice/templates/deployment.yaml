@@ -63,14 +63,18 @@ spec:
                   name: {{ .secret }}
                   key: {{ .key }}
             {{- end }}
+          # Spring Boot + agente OTel tardan 1-3 min en arrancar con poca CPU: startupProbe evita que liveness lo mate
+          startupProbe:
+            httpGet: { path: /livez, port: http }
+            periodSeconds: 10
+            failureThreshold: 36
           readinessProbe:
             httpGet: { path: /readyz, port: http }
-            initialDelaySeconds: 25
             periodSeconds: 5
           livenessProbe:
             httpGet: { path: /livez, port: http }
-            initialDelaySeconds: 60
             periodSeconds: 10
+            failureThreshold: 3
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           securityContext:

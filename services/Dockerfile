@@ -4,6 +4,7 @@ FROM eclipse-temurin:21-jre-alpine
 
 ARG MODULE
 # Agente OpenTelemetry (solo trazas). Se activa únicamente si OTEL_EXPORTER_OTLP_ENDPOINT está definido.
+RUN mkdir -m 755 /opt/otel
 ADD --chmod=644 https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/download/v2.34.0/opentelemetry-javaagent.jar /opt/otel/agent.jar
 
 RUN addgroup -g 10001 app && adduser -D -u 10001 -G app -H -s /sbin/nologin app
