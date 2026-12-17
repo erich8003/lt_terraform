@@ -76,11 +76,11 @@ description: "Tareas de la reescritura hexagonal + SOLID"
 
 ### 3.6 order
 
-- [ ] T035 [US2] Crear `order/domain/` en `services/order/src/main/java/lt/platform/order/domain/`: `Order`, `OrderItem`, `OrderStatus` (cálculo del total, transiciones PAID / PAYMENT_FAILED)
-- [ ] T036 [P] [US2] Puertos en `order/application/port/`: `OrderRepository`, `ProductCatalog`, `OrderEvents`; casos de uso `CreateOrder` (consulta precios, calcula total, guarda, publica), `GetOrder` (404 si es de otro usuario), `ListOrders`, `MarkOrderPaid`, `MarkOrderPaymentFailed`
-- [ ] T037 [US2] Adaptadores: `order/adapter/out/persistence/` (entidades JPA con `@JoinColumn(name="order_id", nullable=false)` + mapeo a mano), `order/adapter/out/http/ProductCatalogClient.java` (reenvía el JWT), `order/adapter/out/events/SnsOrderEvents.java`
-- [ ] T038 [US2] Un manejador por evento en `order/adapter/in/messaging/` (`PaymentApprovedHandler`, `PaymentDeclinedHandler`) y listener que delega en `EventDispatcher`; `order/adapter/in/web/OrderController.java` (mismas rutas, 202 al crear y mismo JSON)
-- [ ] T039 [P] [US2] Pruebas sin Spring de dominio (total, transiciones) y `CreateOrder` con dobles; adaptar `OrderApiTest`; eliminar clases antiguas; `mvn test` del módulo
+- [X] T035 [US2] Crear `order/domain/` en `services/order/src/main/java/lt/platform/order/domain/`: `Order`, `OrderItem`, `OrderStatus` (cálculo del total, transiciones PAID / PAYMENT_FAILED)
+- [X] T036 [P] [US2] Puertos en `order/application/port/`: `OrderRepository`, `ProductCatalog`, `OrderEvents`; casos de uso `CreateOrder` (consulta precios, calcula total, guarda, publica), `GetOrder` (404 si es de otro usuario), `ListOrders`, `MarkOrderPaid`, `MarkOrderPaymentFailed`
+- [X] T037 [US2] Adaptadores: `order/adapter/out/persistence/` (entidades JPA con `@JoinColumn(name="order_id", nullable=false)` + mapeo a mano), `order/adapter/out/http/ProductCatalogClient.java` (reenvía el JWT), `order/adapter/out/events/SnsOrderEvents.java`
+- [X] T038 [US2] Un manejador por evento en `order/adapter/in/messaging/` (`PaymentApprovedHandler`, `PaymentDeclinedHandler`) y listener que delega en `EventDispatcher`; `order/adapter/in/web/OrderController.java` (mismas rutas, 202 al crear y mismo JSON)
+- [X] T039 [P] [US2] Pruebas sin Spring de dominio (total, transiciones) y `CreateOrder` con dobles; adaptar `OrderApiTest`; eliminar clases antiguas; `mvn test` del módulo
 
 **Checkpoint**: los seis servicios reescritos y `mvn -B -ntp -f services/pom.xml test` verde
 
@@ -88,8 +88,8 @@ description: "Tareas de la reescritura hexagonal + SOLID"
 
 **Prueba independiente**: flujo de punta a punta con los servicios reescritos redesplegados.
 
-- [ ] T040 [US1] Comprobar las reglas de dependencia (FR-013, SC-004) con `grep` sobre los imports: (a) `domain` no importa `org.springframework`, `jakarta.persistence`, `com.fasterxml`, ni `lt.platform.<svc>.application` / `.adapter`; (b) `application` no importa `lt.platform.<svc>.adapter`. Ambas búsquedas deben devolver vacío
-- [ ] T041 [US1] Comprobar que no cambió nada de infraestructura ni de migraciones: sin diferencias en `infra/`, `charts/` y `services/*/src/main/resources/db/migration/` (`git diff --stat` contra el commit previo a la reescritura) (SC-005)
+- [X] T040 [US1] Comprobar las reglas de dependencia (FR-013, SC-004) con `grep` sobre los imports: (a) `domain` no importa `org.springframework`, `jakarta.persistence`, `com.fasterxml`, ni `lt.platform.<svc>.application` / `.adapter`; (b) `application` no importa `lt.platform.<svc>.adapter`. Ambas búsquedas deben devolver vacío
+- [X] T041 [US1] Comprobar que no cambió nada de infraestructura ni de migraciones: sin diferencias en `infra/`, `charts/` y `services/*/src/main/resources/db/migration/` (`git diff --stat` contra el commit previo a la reescritura) (SC-005)
 - [ ] T042 [US1] Reconstruir imágenes con `scripts/build-images.ps1` y redesplegar con `scripts/up.ps1`; confirmar los 12 pods `Ready` sin reinicios inesperados (SC-006)
 - [ ] T043 [US1] Repetir el flujo de punta a punta de T002 y ejecutar la colección Newman de `tests/api`; comparar códigos y cuerpos con la línea base (401 sin token, 403 de usuario normal al crear producto, orden → pago → notificación, pago rechazado sobre el límite) y exigir 0 diferencias (SC-001)
 - [ ] T044 [US1] Probar idempotencia (reentregar un evento ya procesado: sin duplicados) y mensajes inválidos (un mensaje mal formado termina en la cola de mensajes fallidos tras 3 intentos)

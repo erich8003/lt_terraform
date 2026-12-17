@@ -15,7 +15,11 @@ import java.math.BigDecimal;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import lt.platform.common.events.EventDispatcher;
 import lt.platform.common.events.EventEnvelope;
+import lt.platform.order.application.port.OrderReader;
+import lt.platform.order.application.port.ProductCatalog;
+import lt.platform.order.domain.OrderStatus;
 import lt.platform.common.events.EventPublisher;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,11 +35,11 @@ import org.springframework.test.web.servlet.request.RequestPostProcessor;
 @AutoConfigureMockMvc
 class OrderApiTest {
     @Autowired MockMvc mvc;
-    @Autowired PaymentEventsListener listener;
-    @Autowired OrderRepository repo;
+    @Autowired EventDispatcher dispatcher;
+    @Autowired OrderReader repo;
     @MockitoBean JwtDecoder decoder;
     @MockitoBean EventPublisher events;
-    @MockitoBean ProductClient products;
+    @MockitoBean ProductCatalog products;
 
     static RequestPostProcessor user(UUID id) {
         return jwt().jwt(j -> j.subject(id.toString()).tokenValue("tok"));
@@ -52,7 +56,7 @@ class OrderApiTest {
     void creaOrdenConPrecioDelCatalogoYPublicaEvento() throws Exception {
         UUID pid = UUID.randomUUID();
         when(products.find(eq(pid), any())).thenReturn(Optional.of(
-                new ProductClient.ProductInfo(pid, "Teclado", new BigDecimal("25.50"), 5)));
+                new ProductCatalog.ProductInfo(pid, "Teclado", new BigDecimal("25.50"), 5)));
         UUID uid = UUID.randomUUID();
         mvc.perform(post("/orders").with(user(uid)).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"items\":[{\"product_id\":\"" + pid + "\",\"quantity\":2}]}"))
@@ -77,7 +81,7 @@ class OrderApiTest {
     @Test
     void ordenAjenaDa404() throws Exception {
         UUID pid = UUID.randomUUID();
-        when(products.find(any(), any())).thenReturn(Optional.of(new ProductClient.ProductInfo(pid, "X", BigDecimal.TEN, 1)));
+        when(products.find(any(), any())).thenReturn(Optional.of(new ProductCatalog.ProductInfo(pid, "X", BigDecimal.TEN, 1)));
         UUID owner = UUID.randomUUID();
         String id = create(owner, pid, 1);
         mvc.perform(get("/orders/" + id).with(user(owner))).andExpect(status().isOk());
@@ -87,16 +91,16 @@ class OrderApiTest {
     @Test
     void pagoActualizaEstadoDeLaOrden() throws Exception {
         UUID pid = UUID.randomUUID();
-        when(products.find(any(), any())).thenReturn(Optional.of(new ProductClient.ProductInfo(pid, "X", BigDecimal.TEN, 1)));
+        when(products.find(any(), any())).thenReturn(Optional.of(new ProductCatalog.ProductInfo(pid, "X", BigDecimal.TEN, 1)));
         UUID owner = UUID.randomUUID();
         String id = create(owner, pid, 1);
         EventEnvelope ok = EventEnvelope.of("payment.processed",
                 Map.of("order_id", id, "user_id", owner.toString(), "amount", 10, "status", "APPROVED"));
-        listener.apply(ok);
-        assertThat(repo.findById(UUID.fromString(id)).orElseThrow().getStatus()).isEqualTo(Order.Status.PAID);
+        dispatcher.dispatch(ok);
+        assertThat(repo.findById(UUID.fromString(id)).orElseThrow().status()).isEqualTo(OrderStatus.PAID);
         EventEnvelope bad = EventEnvelope.of("payment.processed",
                 Map.of("order_id", id, "user_id", owner.toString(), "amount", 10, "status", "DECLINED"));
-        listener.apply(bad);
-        assertThat(repo.findById(UUID.fromString(id)).orElseThrow().getStatus()).isEqualTo(Order.Status.PAYMENT_FAILED);
+        dispatcher.dispatch(bad);
+        assertThat(repo.findById(UUID.fromString(id)).orElseThrow().status()).isEqualTo(OrderStatus.PAYMENT_FAILED);
     }
 }
