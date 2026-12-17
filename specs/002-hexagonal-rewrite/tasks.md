@@ -54,10 +54,10 @@ description: "Tareas de la reescritura hexagonal + SOLID"
 
 ### 3.3 user
 
-- [ ] T022 [US2] Crear `user/domain/Profile.java` en `services/user/src/main/java/lt/platform/user/domain/` (con la regla de actualización de nombre y teléfono)
-- [ ] T023 [P] [US2] Puerto `user/application/port/ProfileRepository` y casos de uso `GetMyProfile`, `UpdateMyProfile`, `CreateProfileOnRegistration` (idempotente)
-- [ ] T024 [US2] Adaptadores: `user/adapter/out/persistence/` (entidad JPA + mapeo), `user/adapter/in/messaging/UserRegisteredHandler.java` + listener, `user/adapter/in/web/ProfileController.java` (mismas rutas y JSON)
-- [ ] T025 [P] [US2] Pruebas sin Spring de dominio y casos de uso; adaptar `UserApiTest`; eliminar clases antiguas; `mvn test` del módulo
+- [X] T022 [US2] Crear `user/domain/Profile.java` en `services/user/src/main/java/lt/platform/user/domain/` (con la regla de actualización de nombre y teléfono)
+- [X] T023 [P] [US2] Puerto `user/application/port/ProfileRepository` y casos de uso `GetMyProfile`, `UpdateMyProfile`, `CreateProfileOnRegistration` (idempotente)
+- [X] T024 [US2] Adaptadores: `user/adapter/out/persistence/` (entidad JPA + mapeo), `user/adapter/in/messaging/UserRegisteredHandler.java` + listener, `user/adapter/in/web/ProfileController.java` (mismas rutas y JSON)
+- [X] T025 [P] [US2] Pruebas sin Spring de dominio y casos de uso; adaptar `UserApiTest`; eliminar clases antiguas; `mvn test` del módulo
 
 ### 3.4 product
 
