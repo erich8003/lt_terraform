@@ -61,10 +61,10 @@ description: "Tareas de la reescritura hexagonal + SOLID"
 
 ### 3.4 product
 
-- [ ] T026 [US2] Crear `product/domain/Product.java` en `services/product/src/main/java/lt/platform/product/domain/`
-- [ ] T027 [P] [US2] Puertos en `product/application/port/`: `ProductRepository` y `ProductCache`; casos de uso `ListProducts` (cache-aside con degradación), `GetProduct`, `CreateProduct`
-- [ ] T028 [US2] Adaptadores: `product/adapter/out/persistence/` (entidad JPA + mapeo), `product/adapter/out/cache/RedisProductCache.java`, `product/adapter/in/web/ProductController.java` (rol `admin` para crear se conserva con `@PreAuthorize` en el adaptador web)
-- [ ] T029 [P] [US2] Pruebas sin Spring: casos de uso con caché en memoria y caché que falla (degrada); adaptar `ProductApiTest`; eliminar clases antiguas; `mvn test` del módulo
+- [X] T026 [US2] Crear `product/domain/Product.java` en `services/product/src/main/java/lt/platform/product/domain/`
+- [X] T027 [P] [US2] Puertos en `product/application/port/`: `ProductRepository` y `ProductCache`; casos de uso `ListProducts` (cache-aside con degradación), `GetProduct`, `CreateProduct`
+- [X] T028 [US2] Adaptadores: `product/adapter/out/persistence/` (entidad JPA + mapeo), `product/adapter/out/cache/RedisProductCache.java`, `product/adapter/in/web/ProductController.java` (rol `admin` para crear se conserva con `@PreAuthorize` en el adaptador web)
+- [X] T029 [P] [US2] Pruebas sin Spring: casos de uso con caché en memoria y caché que falla (degrada); adaptar `ProductApiTest`; eliminar clases antiguas; `mvn test` del módulo
 
 ### 3.5 auth
 

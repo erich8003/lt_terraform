@@ -10,8 +10,12 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import lt.platform.product.application.port.ProductCache;
+import lt.platform.product.domain.Product;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -57,7 +61,7 @@ class ProductApiTest {
     @Test
     void listaDesdeCacheSinLeerLaBase() throws Exception {
         when(cache.getList()).thenReturn(Optional.of(List.of(
-                new ProductController.ProductView(java.util.UUID.randomUUID(), "Cacheado", null, java.math.BigDecimal.ONE, 1))));
+                Product.restore(java.util.UUID.randomUUID(), "Cacheado", null, BigDecimal.ONE, 1, Instant.now()))));
         mvc.perform(get("/products").with(jwt())).andExpect(status().isOk()).andExpect(jsonPath("$[0].name").value("Cacheado"));
         verify(cache, never()).putList(any());
     }
