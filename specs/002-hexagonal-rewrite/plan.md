@@ -37,6 +37,7 @@ services/order/src/main/java/lt/platform/order/
 └── adapter/
     ├── in/web/      # OrderController + DTO (records con validación)
     ├── in/messaging/# un manejador por tipo de evento (PaymentProcessedHandler...)
+    ├── in/config/   # arranque propio del servicio (p. ej. siembra del admin en auth)
     └── out/         # persistence (entidad JPA + mapeo toDomain/fromDomain), http (ProductClient), events (SNS)
 ```
 
@@ -60,3 +61,16 @@ services/order/src/main/java/lt/platform/order/
 ## Documentación
 
 Actualizar README y `docs/arquitectura.md` con la organización por paquetes y una lista de comprobación SOLID. No hay cambios en `contracts/` ni en el modelo de datos de la feature 001 (por eso no se generan `data-model.md` ni `contracts/` nuevos).
+
+## Reglas de negocio por servicio (base de SC-002)
+
+Cada regla tiene al menos una prueba sin infraestructura (dominio o caso de uso):
+
+| Servicio | Reglas |
+|---|---|
+| auth | Registro con correo duplicado da 409; el login fallido devuelve un mensaje genérico (no revela si falló el correo o la clave); el token dura 900 s, emisor `lt-auth`, audiencia `lt-api`; registrar publica `user.registered` |
+| user | Un perfil por usuario creado a partir de `user.registered` (idempotente); solo se actualizan nombre y teléfono |
+| product | Solo el rol `admin` crea productos; el listado usa caché y sigue funcionando si la caché falla |
+| order | El total es la suma de precio × cantidad con el precio vigente del catálogo; una orden ajena responde 404; `payment.processed` aprobado → pagada, rechazado → fallo de pago |
+| payment | Aprobado si el monto ≤ límite (10.000), rechazado si lo supera; un solo pago por orden; publica `payment.processed` |
+| notification | Se registra una notificación por evento (orden creada, pago aprobado, pago rechazado); un fallo al guardar el recibo no impide registrar la notificación |

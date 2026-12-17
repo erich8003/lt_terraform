@@ -39,7 +39,7 @@ description: "Tareas de la reescritura hexagonal + SOLID"
 - [ ] T010 [US2] Crear adaptador de eventos `payment/adapter/out/events/SnsPaymentEvents.java` (usa `EventPublisher` de common)
 - [ ] T011 [US2] Crear `payment/adapter/in/messaging/OrderCreatedHandler.java` (implementa `EventHandler`, tipo `order.created`) y el listener SQS que delega en `EventDispatcher` + `IdempotentHandler`
 - [ ] T012 [US2] Mover el controlador a `payment/adapter/in/web/PaymentController.java` (solo traduce HTTP ↔ `GetPayment`; misma ruta y mismo JSON)
-- [ ] T013 [P] [US2] Pruebas sin Spring: `payment/domain/PaymentTest.java` (aprobada/rechazada en el límite) y `payment/application/ProcessPaymentTest.java` con dobles en memoria de los puertos (incluye idempotencia)
+- [ ] T013 [P] [US2] Pruebas sin Spring: `payment/domain/PaymentDomainTest.java` (aprobada/rechazada en el límite) y `payment/application/ProcessPaymentTest.java` con dobles en memoria de los puertos (incluye idempotencia)
 - [ ] T014 [US2] Eliminar las clases antiguas de `payment/` (`Payment`, `PaymentRepository`, `OrderEventsListener`, controlador antiguo), adaptar `PaymentTest` existente a la nueva ubicación y ejecutar `mvn test` del módulo
 
 ### 3.2 notification
@@ -50,7 +50,7 @@ description: "Tareas de la reescritura hexagonal + SOLID"
 - [ ] T018 [US2] Adaptadores de salida: `notification/adapter/out/persistence/` (entidad JPA + mapeo a mano) y `notification/adapter/out/storage/S3ReceiptStorage.java`
 - [ ] T019 [US2] Un manejador por evento en `notification/adapter/in/messaging/` (`OrderCreatedHandler`, `PaymentProcessedHandler`, etc.) y listener que delega en `EventDispatcher`; eliminar `EventsListener` con su `switch`
 - [ ] T020 [US2] Mover `NotificationController` a `notification/adapter/in/web/` (misma ruta y JSON)
-- [ ] T021 [P] [US2] Pruebas sin Spring de dominio y de `RegisterNotification` (incluye fallo del almacén de recibos); adaptar `NotificationTest` y ejecutar `mvn test` del módulo
+- [ ] T021 [P] [US2] Pruebas sin Spring (`NotificationDomainTest`, `RegisterNotificationTest`) de dominio y de `RegisterNotification` (incluye fallo del almacén de recibos); adaptar `NotificationTest` y ejecutar `mvn test` del módulo
 
 ### 3.3 user
 
@@ -88,11 +88,11 @@ description: "Tareas de la reescritura hexagonal + SOLID"
 
 **Prueba independiente**: flujo de punta a punta con los servicios reescritos redesplegados.
 
-- [ ] T040 [US1] Comprobar la regla de dominio puro: `grep -rE "import (org\.springframework|jakarta\.persistence|com\.fasterxml)" services/*/src/main/java/lt/platform/*/domain` no devuelve nada (SC-004)
+- [ ] T040 [US1] Comprobar las reglas de dependencia (FR-013, SC-004) con `grep` sobre los imports: (a) `domain` no importa `org.springframework`, `jakarta.persistence`, `com.fasterxml`, ni `lt.platform.<svc>.application` / `.adapter`; (b) `application` no importa `lt.platform.<svc>.adapter`. Ambas búsquedas deben devolver vacío
 - [ ] T041 [US1] Comprobar que no cambió nada de infraestructura ni de migraciones: sin diferencias en `infra/`, `charts/` y `services/*/src/main/resources/db/migration/` (`git diff --stat` contra el commit previo a la reescritura) (SC-005)
 - [ ] T042 [US1] Reconstruir imágenes con `scripts/build-images.ps1` y redesplegar con `scripts/up.ps1`; confirmar los 12 pods `Ready` sin reinicios inesperados (SC-006)
-- [ ] T043 [US1] Repetir el flujo de punta a punta de T002 y comparar códigos y cuerpos con la referencia: 401 sin token, 403 de usuario normal al crear producto, orden → pago → notificación, pago rechazado sobre el límite (SC-001)
-- [ ] T044 [US1] Probar idempotencia: reentregar un evento ya procesado y verificar que no hay duplicados
+- [ ] T043 [US1] Repetir el flujo de punta a punta de T002 y ejecutar la colección Newman de `tests/api`; comparar códigos y cuerpos con la línea base (401 sin token, 403 de usuario normal al crear producto, orden → pago → notificación, pago rechazado sobre el límite) y exigir 0 diferencias (SC-001)
+- [ ] T044 [US1] Probar idempotencia (reentregar un evento ya procesado: sin duplicados) y mensajes inválidos (un mensaje mal formado termina en la cola de mensajes fallidos tras 3 intentos)
 
 ## Phase 5: User Story 3 y 4 — Extensión y SOLID (Priority: P2)
 
@@ -102,7 +102,7 @@ description: "Tareas de la reescritura hexagonal + SOLID"
 
 ## Phase 6: Cierre
 
-- [ ] T048 Actualizar `README.md` (estructura de `services/`, cómo correr las pruebas) y `docs/evidencias/` con la salida de `mvn test` y del flujo de punta a punta
+- [ ] T048 Actualizar `README.md` (estructura de `services/`, cómo correr las pruebas) y `docs/evidencias/` con la salida de `mvn test` (incluido el tiempo de las pruebas de dominio y casos de uso por módulo, SC-003) y del flujo de punta a punta
 - [ ] T049 Ejecutar `quickstart.md` completo de principio a fin y confirmar SC-001 a SC-008
 
 ## Dependencias
