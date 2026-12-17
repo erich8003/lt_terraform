@@ -121,3 +121,52 @@ flowchart LR
 | Multi-AZ | Nodos en zonas lógicas | Sin fallo real de datacenter; se demuestra apagando un nodo |
 | Secrets Manager | Secrets de Kubernetes (cifrados en etcd) | Sin rotación automática |
 | ECR | Imágenes cargadas en kind (`kind load`) | Análisis con trivy |
+
+## Organización interna de cada servicio (hexagonal + SOLID)
+
+Cada microservicio (`services/<svc>/src/main/java/lt/platform/<svc>/`) se organiza en tres zonas con las dependencias apuntando hacia el interior:
+
+```text
+adapter/  ──►  application/  ──►  domain/
+(entradas y salidas)  (casos de uso + puertos)  (reglas de negocio, Java puro)
+```
+
+| Zona | Contenido | Puede importar |
+|---|---|---|
+| `domain/` | Entidades y reglas de negocio (por ejemplo, el pago se aprueba si el monto ≤ límite) | Solo el JDK |
+| `application/` | Un caso de uso por operación (`CreateOrder`, `ProcessPayment`, `Login`...) y los **puertos** (`application/port/`), interfaces pequeñas que el caso de uso necesita | `domain` y `spring-tx` (`@Transactional`) |
+| `adapter/in/web` | Controladores REST: traducen HTTP ↔ caso de uso, validan la entrada y mapean errores a códigos HTTP | `application`, `domain`, Spring web |
+| `adapter/in/messaging` | Un manejador por tipo de evento (`EventHandler`) y el listener SQS que delega en el `EventDispatcher` | `application`, `common` |
+| `adapter/in/config` | Ensamblado: crea los casos de uso entregándoles los puertos por constructor | todo |
+| `adapter/out/*` | Implementaciones de los puertos: JPA (entidad aparte con `toDomain()`/`fromDomain()` a mano), SNS, HTTP, Redis, S3, BCrypt, JWT | `application`, `domain`, frameworks |
+
+`services/common` queda para lo técnico y transversal (seguridad JWT, manejo de errores, sobre de eventos, `IdempotentHandler`, `EventDispatcher`); no contiene reglas de negocio.
+
+### Cómo se comprueban las reglas de dependencia
+
+```bash
+# (a) el dominio no importa frameworks ni capas externas: debe devolver vacío
+grep -rEn "import (org\.springframework|jakarta\.persistence|com\.fasterxml|lt\.platform\.[a-z]+\.(application|adapter))" services/*/src/main/java/lt/platform/*/domain
+# (b) la aplicación no importa adaptadores: debe devolver vacío
+grep -rEn "import lt\.platform\.[a-z]+\.adapter" services/*/src/main/java/lt/platform/*/application
+```
+
+### Lista de comprobación SOLID (revisada en los seis servicios)
+
+| Principio | Cómo se cumple | Dónde verlo |
+|---|---|---|
+| **S** Responsabilidad única | Un caso de uso = una operación; los controladores solo traducen; un manejador = un tipo de evento | `application/*`, `adapter/in/messaging/*Handler` |
+| **O** Abierto/cerrado | Un evento nuevo = una clase `EventHandler` nueva; `EventDispatcher` y los demás manejadores no cambian | `common/events/EventDispatcher`, `EventDispatcherTest` |
+| **L** Sustitución de Liskov | Las pruebas de casos de uso usan dobles en memoria que cumplen el mismo contrato que los adaptadores reales (la caché caída se comporta como vacía, el almacén de recibos no lanza) | `*UseCasesTest`, `ProcessPaymentTest` |
+| **I** Segregación de interfaces | Puertos pequeños por necesidad: `PaymentRepository` (guardar) y `PaymentReader` (consultar), `OrderReader`/`OrderWriter`, `ProfileReader`/`ProfileWriter`... | `application/port/*` |
+| **D** Inversión de dependencias | Los casos de uso reciben puertos por constructor; las implementaciones concretas solo se ensamblan en `adapter/in/config` | `adapter/in/config/*Config` |
+
+### Pruebas por zona
+
+| Zona | Tipo de prueba | Infraestructura |
+|---|---|---|
+| `domain` | Reglas de negocio (`*DomainTest`) | Ninguna |
+| `application` | Casos de uso con dobles en memoria (`*UseCasesTest`) | Ninguna |
+| `adapter` | `*ApiTest` / `*Test` con Spring, MockMvc y H2 (modo PostgreSQL) | H2 |
+
+Total tras la reescritura: 69 pruebas (antes 31); las de dominio y casos de uso corren en milisegundos.

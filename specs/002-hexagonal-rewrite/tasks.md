@@ -90,20 +90,20 @@ description: "Tareas de la reescritura hexagonal + SOLID"
 
 - [X] T040 [US1] Comprobar las reglas de dependencia (FR-013, SC-004) con `grep` sobre los imports: (a) `domain` no importa `org.springframework`, `jakarta.persistence`, `com.fasterxml`, ni `lt.platform.<svc>.application` / `.adapter`; (b) `application` no importa `lt.platform.<svc>.adapter`. Ambas búsquedas deben devolver vacío
 - [X] T041 [US1] Comprobar que no cambió nada de infraestructura ni de migraciones: sin diferencias en `infra/`, `charts/` y `services/*/src/main/resources/db/migration/` (`git diff --stat` contra el commit previo a la reescritura) (SC-005)
-- [ ] T042 [US1] Reconstruir imágenes con `scripts/build-images.ps1` y redesplegar con `scripts/up.ps1`; confirmar los 12 pods `Ready` sin reinicios inesperados (SC-006)
-- [ ] T043 [US1] Repetir el flujo de punta a punta de T002 y ejecutar la colección Newman de `tests/api`; comparar códigos y cuerpos con la línea base (401 sin token, 403 de usuario normal al crear producto, orden → pago → notificación, pago rechazado sobre el límite) y exigir 0 diferencias (SC-001)
-- [ ] T044 [US1] Probar idempotencia (reentregar un evento ya procesado: sin duplicados) y mensajes inválidos (un mensaje mal formado termina en la cola de mensajes fallidos tras 3 intentos)
+- [X] T042 [US1] Reconstruir imágenes con `scripts/build-images.ps1` y redesplegar con `scripts/up.ps1`; confirmar los 12 pods `Ready` sin reinicios inesperados (SC-006)
+- [X] T043 [US1] Repetir el flujo de punta a punta de T002 y ejecutar la colección Newman de `tests/api`; comparar códigos y cuerpos con la línea base (401 sin token, 403 de usuario normal al crear producto, orden → pago → notificación, pago rechazado sobre el límite) y exigir 0 diferencias (SC-001)
+- [X] T044 [US1] Probar idempotencia (reentregar un evento ya procesado: sin duplicados) y mensajes inválidos (un mensaje mal formado termina en la cola de mensajes fallidos tras 3 intentos)
 
 ## Phase 5: User Story 3 y 4 — Extensión y SOLID (Priority: P2)
 
-- [ ] T045 [US3] Demostrar SC-007: agregar un manejador de ejemplo en un servicio sin modificar archivos existentes (solo el archivo nuevo) y verificar con `git status` antes de descartarlo
-- [ ] T046 [US3] Demostrar sustitución: ejecutar un caso de uso con el adaptador real y con el doble en memoria (ya cubierto por las pruebas de T013, T021, T027) y dejar constancia en `docs/arquitectura.md`
-- [ ] T047 [US4] Revisar los seis servicios contra la lista de comprobación SOLID (S, O, L, I, D) y registrar el resultado en `docs/arquitectura.md` (SC-008)
+- [X] T045 [US3] Demostrar SC-007: agregar un manejador de ejemplo en un servicio sin modificar archivos existentes (solo el archivo nuevo) y verificar con `git status` antes de descartarlo
+- [X] T046 [US3] Demostrar sustitución: ejecutar un caso de uso con el adaptador real y con el doble en memoria (ya cubierto por las pruebas de T013, T021, T027) y dejar constancia en `docs/arquitectura.md`
+- [X] T047 [US4] Revisar los seis servicios contra la lista de comprobación SOLID (S, O, L, I, D) y registrar el resultado en `docs/arquitectura.md` (SC-008)
 
 ## Phase 6: Cierre
 
-- [ ] T048 Actualizar `README.md` (estructura de `services/`, cómo correr las pruebas) y `docs/evidencias/` con la salida de `mvn test` (incluido el tiempo de las pruebas de dominio y casos de uso por módulo, SC-003) y del flujo de punta a punta
-- [ ] T049 Ejecutar `quickstart.md` completo de principio a fin y confirmar SC-001 a SC-008
+- [X] T048 Actualizar `README.md` (estructura de `services/`, cómo correr las pruebas) y `docs/evidencias/` con la salida de `mvn test` (incluido el tiempo de las pruebas de dominio y casos de uso por módulo, SC-003) y del flujo de punta a punta
+- [X] T049 Ejecutar `quickstart.md` completo de principio a fin y confirmar SC-001 a SC-008
 
 ## Dependencias
 

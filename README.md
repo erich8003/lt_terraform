@@ -121,7 +121,7 @@ scripts/backup-db.ps1 -Action restore -File backups/<archivo>.sql -Database orde
 ```text
 infra/            Terraform (envs/local + módulos)
 charts/           Chart Helm genérico de microservicio
-services/         common/ + auth, user, product, order, payment, notification
+services/         common/ + auth, user, product, order, payment, notification (cada uno: domain / application / adapter; ver docs/arquitectura.md)
 tests/            api (Postman), load (k6), static (verificaciones)
 scripts/          up, down, build-images, check-prereqs, backup-db, ...
 docs/             arquitectura, endpoints, seguridad, evidencias
