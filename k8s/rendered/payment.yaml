@@ -1,0 +1,225 @@
+﻿---
+# Source: microservice/templates/networkpolicy.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: payment
+  labels:
+    app.kubernetes.io/name: payment
+    app.kubernetes.io/instance: payment
+    app.kubernetes.io/managed-by: Helm
+    entorno: "local"
+    propietario: "estudiante"
+    proyecto: "lt-microservices"
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: payment
+  policyTypes: [Ingress, Egress]
+  ingress:
+    # Solo el gateway (Kong) puede llegar al servicio desde la puerta de entrada
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: edge
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: kong
+      ports:
+        - { port: 8000, protocol: TCP }
+    # Prometheus lee /metrics
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: observability
+      ports:
+        - { port: 8000, protocol: TCP }
+  egress:
+    # Base de datos y caché
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: data
+      ports:
+        - { port: 5432, protocol: TCP }
+        - { port: 6379, protocol: TCP }
+    # Mensajería y almacenamiento (LocalStack)
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: messaging
+      ports:
+        - { port: 4566, protocol: TCP }
+    # Trazas (OTLP HTTP hacia Jaeger)
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: observability
+      ports:
+        - { port: 4318, protocol: TCP }
+
+---
+# Source: microservice/templates/pdb.yaml
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: payment
+  labels:
+    app.kubernetes.io/name: payment
+    app.kubernetes.io/instance: payment
+    app.kubernetes.io/managed-by: Helm
+    entorno: "local"
+    propietario: "estudiante"
+    proyecto: "lt-microservices"
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: payment
+
+---
+# Source: microservice/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment
+  labels:
+    app.kubernetes.io/name: payment
+    app.kubernetes.io/instance: payment
+    app.kubernetes.io/managed-by: Helm
+    entorno: "local"
+    propietario: "estudiante"
+    proyecto: "lt-microservices"
+spec:
+  selector:
+    app.kubernetes.io/name: payment
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+
+---
+# Source: microservice/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment
+  labels:
+    app.kubernetes.io/name: payment
+    app.kubernetes.io/instance: payment
+    app.kubernetes.io/managed-by: Helm
+    entorno: "local"
+    propietario: "estudiante"
+    proyecto: "lt-microservices"
+spec:
+  # Sin "replicas": el HPA controla la cantidad (escalado horizontal)
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: payment
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: payment
+        app.kubernetes.io/instance: payment
+        app.kubernetes.io/managed-by: Helm
+        entorno: "local"
+        propietario: "estudiante"
+        proyecto: "lt-microservices"
+    spec:
+      serviceAccountName: payment
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      # Réplicas repartidas entre zonas lógicas y nodos (disponibilidad). ScheduleAnyway permite
+      # reprogramar en la zona restante si la otra cae.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: payment
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: payment
+      containers:
+        - name: payment
+          image: "lt/payment:local"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: SERVICE_NAME
+              value: "payment"
+          readinessProbe:
+            httpGet: { path: /readyz, port: http }
+            initialDelaySeconds: 25
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /livez, port: http }
+            initialDelaySeconds: 60
+            periodSeconds: 10
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
+
+---
+# Source: microservice/templates/hpa.yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: payment
+  labels:
+    app.kubernetes.io/name: payment
+    app.kubernetes.io/instance: payment
+    app.kubernetes.io/managed-by: Helm
+    entorno: "local"
+    propietario: "estudiante"
+    proyecto: "lt-microservices"
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: payment
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 60
+    scaleUp:
+      stabilizationWindowSeconds: 0

@@ -1,0 +1,27 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars.secret
+kubeconfig
+infra/envs/local/kubeconfig
+
+*.egg-info/
+
+# Claves y secretos generados
+*.pem
+*.key
+.env*
+
+# Otros
+node_modules/
+.DS_Store
+Thumbs.db
+.generated/
+
+# Maven / IDE
+target/
+.idea/
+*.iml
+.claude/settings.local.json

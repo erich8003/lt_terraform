@@ -1,0 +1,6 @@
+apiVersion: v2
+name: microservice
+description: Chart genérico para los microservicios de la plataforma (Deployment, Service, HPA, PDB, NetworkPolicy)
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

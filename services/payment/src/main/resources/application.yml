@@ -1,0 +1,3 @@
+lt:
+  # Pago simulado: se aprueba si el monto es menor o igual a este límite
+  payment-approval-limit: 10000
