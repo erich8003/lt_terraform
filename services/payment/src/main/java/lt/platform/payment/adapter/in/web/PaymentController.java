@@ -1,9 +1,11 @@
-package lt.platform.payment;
+package lt.platform.payment.adapter.in.web;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.math.BigDecimal;
 import java.util.UUID;
 import lt.platform.common.error.ApiException;
+import lt.platform.payment.application.GetPayment;
+import lt.platform.payment.domain.Payment;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -14,19 +16,22 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/payments")
-public class PaymentController {
-    private final PaymentRepository repo;
+class PaymentController {
+    private final GetPayment getPayment;
 
-    public PaymentController(PaymentRepository repo) {
-        this.repo = repo;
+    PaymentController(GetPayment getPayment) {
+        this.getPayment = getPayment;
     }
 
-    public record PaymentView(UUID id, @JsonProperty("order_id") UUID orderId, BigDecimal amount, String status) {}
+    record PaymentView(UUID id, @JsonProperty("order_id") UUID orderId, BigDecimal amount, String status) {
+        static PaymentView of(Payment p) {
+            return new PaymentView(p.id(), p.orderId(), p.amount(), p.status().name());
+        }
+    }
 
     @GetMapping("/{orderId}")
     PaymentView get(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID orderId) {
-        return repo.findByOrderIdAndUserId(orderId, UUID.fromString(jwt.getSubject()))
-                .map(p -> new PaymentView(p.getId(), p.getOrderId(), p.getAmount(), p.getStatus()))
+        return getPayment.execute(orderId, UUID.fromString(jwt.getSubject())).map(PaymentView::of)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Pago no encontrado"));
     }
 }

@@ -15,14 +15,14 @@ description: "Tareas de la reescritura hexagonal + SOLID"
 
 ## Phase 1: Setup
 
-- [ ] T001 Ejecutar `mvn -B -ntp -f services/pom.xml test` y registrar la línea base (31 pruebas verdes) en `specs/002-hexagonal-rewrite/quickstart.md`
-- [ ] T002 Verificar con `kubectl` que la plataforma de la feature 001 está operativa y repetir el flujo de punta a punta para tener la referencia de códigos y cuerpos (registro → login → producto → orden → pago → notificación)
+- [X] T001 Ejecutar `mvn -B -ntp -f services/pom.xml test` y registrar la línea base (31 pruebas verdes) en `specs/002-hexagonal-rewrite/quickstart.md`
+- [X] T002 Verificar con `kubectl` que la plataforma de la feature 001 está operativa y repetir el flujo de punta a punta para tener la referencia de códigos y cuerpos (registro → login → producto → orden → pago → notificación)
 
 ## Phase 2: Foundational (bloquea las migraciones por servicio)
 
-- [ ] T003 Crear en `services/common/src/main/java/lt/platform/common/events/` la interfaz `EventHandler` (`String type()` y `void handle(EventEnvelope e)`) y la clase `EventDispatcher` que recibe `List<EventHandler>`, los indexa por tipo y despacha sin `switch` (tipo desconocido: se registra y se ignora, igual que hoy)
-- [ ] T004 [P] Prueba `services/common/src/test/java/lt/platform/common/events/EventDispatcherTest.java`: despacha al manejador correcto, ignora tipos desconocidos, no necesita Spring
-- [ ] T005 Documentar en `docs/arquitectura.md` la organización por paquetes (domain / application / adapter), las reglas de dependencia y la lista de comprobación SOLID (FR-014)
+- [X] T003 Crear en `services/common/src/main/java/lt/platform/common/events/` la interfaz `EventHandler` (`String type()` y `void handle(EventEnvelope e)`) y la clase `EventDispatcher` que recibe `List<EventHandler>`, los indexa por tipo y despacha sin `switch` (tipo desconocido: se registra y se ignora, igual que hoy)
+- [X] T004 [P] Prueba `services/common/src/test/java/lt/platform/common/events/EventDispatcherTest.java`: despacha al manejador correcto, ignora tipos desconocidos, no necesita Spring
+- [X] T005 Documentar en `docs/arquitectura.md` la organización por paquetes (domain / application / adapter), las reglas de dependencia y la lista de comprobación SOLID (FR-014)
 
 **Checkpoint**: `mvn test` verde con `common` actualizado
 
@@ -32,15 +32,15 @@ description: "Tareas de la reescritura hexagonal + SOLID"
 
 ### 3.1 payment (fija el patrón)
 
-- [ ] T006 [US2] Crear `payment/domain/Payment.java` (POJO con la regla de aprobación: monto ≤ límite) y `PaymentStatus` en `services/payment/src/main/java/lt/platform/payment/domain/`
-- [ ] T007 [P] [US2] Crear puertos en `payment/application/port/`: `PaymentRepository` (guardar, buscar por orden) y `PaymentEvents` (publicar `payment.processed`)
-- [ ] T008 [US2] Crear casos de uso en `payment/application/`: `ProcessPayment` (idempotente por orden, aplica la regla, guarda, publica) y `GetPayment`; `@Transactional` solo aquí
-- [ ] T009 [US2] Mover la entidad JPA a `payment/adapter/out/persistence/PaymentEntity.java` + `JpaPaymentRepository` y el adaptador `PaymentPersistenceAdapter` con `toDomain()`/`fromDomain()` a mano
-- [ ] T010 [US2] Crear adaptador de eventos `payment/adapter/out/events/SnsPaymentEvents.java` (usa `EventPublisher` de common)
-- [ ] T011 [US2] Crear `payment/adapter/in/messaging/OrderCreatedHandler.java` (implementa `EventHandler`, tipo `order.created`) y el listener SQS que delega en `EventDispatcher` + `IdempotentHandler`
-- [ ] T012 [US2] Mover el controlador a `payment/adapter/in/web/PaymentController.java` (solo traduce HTTP ↔ `GetPayment`; misma ruta y mismo JSON)
-- [ ] T013 [P] [US2] Pruebas sin Spring: `payment/domain/PaymentDomainTest.java` (aprobada/rechazada en el límite) y `payment/application/ProcessPaymentTest.java` con dobles en memoria de los puertos (incluye idempotencia)
-- [ ] T014 [US2] Eliminar las clases antiguas de `payment/` (`Payment`, `PaymentRepository`, `OrderEventsListener`, controlador antiguo), adaptar `PaymentTest` existente a la nueva ubicación y ejecutar `mvn test` del módulo
+- [X] T006 [US2] Crear `payment/domain/Payment.java` (POJO con la regla de aprobación: monto ≤ límite) y `PaymentStatus` en `services/payment/src/main/java/lt/platform/payment/domain/`
+- [X] T007 [P] [US2] Crear puertos en `payment/application/port/`: `PaymentRepository` (guardar, buscar por orden) y `PaymentEvents` (publicar `payment.processed`)
+- [X] T008 [US2] Crear casos de uso en `payment/application/`: `ProcessPayment` (idempotente por orden, aplica la regla, guarda, publica) y `GetPayment`; `@Transactional` solo aquí
+- [X] T009 [US2] Mover la entidad JPA a `payment/adapter/out/persistence/PaymentEntity.java` + `JpaPaymentRepository` y el adaptador `PaymentPersistenceAdapter` con `toDomain()`/`fromDomain()` a mano
+- [X] T010 [US2] Crear adaptador de eventos `payment/adapter/out/events/SnsPaymentEvents.java` (usa `EventPublisher` de common)
+- [X] T011 [US2] Crear `payment/adapter/in/messaging/OrderCreatedHandler.java` (implementa `EventHandler`, tipo `order.created`) y el listener SQS que delega en `EventDispatcher` + `IdempotentHandler`
+- [X] T012 [US2] Mover el controlador a `payment/adapter/in/web/PaymentController.java` (solo traduce HTTP ↔ `GetPayment`; misma ruta y mismo JSON)
+- [X] T013 [P] [US2] Pruebas sin Spring: `payment/domain/PaymentDomainTest.java` (aprobada/rechazada en el límite) y `payment/application/ProcessPaymentTest.java` con dobles en memoria de los puertos (incluye idempotencia)
+- [X] T014 [US2] Eliminar las clases antiguas de `payment/` (`Payment`, `PaymentRepository`, `OrderEventsListener`, controlador antiguo), adaptar `PaymentTest` existente a la nueva ubicación y ejecutar `mvn test` del módulo
 
 ### 3.2 notification
 

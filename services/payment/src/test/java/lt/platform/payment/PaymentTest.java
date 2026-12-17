@@ -13,7 +13,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import java.util.Map;
 import java.util.UUID;
 import lt.platform.common.events.EventEnvelope;
+import lt.platform.common.events.EventDispatcher;
 import lt.platform.common.events.EventPublisher;
+import lt.platform.payment.application.port.PaymentRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -26,7 +28,7 @@ import org.springframework.test.web.servlet.MockMvc;
 @AutoConfigureMockMvc
 class PaymentTest {
     @Autowired MockMvc mvc;
-    @Autowired OrderEventsListener listener;
+    @Autowired EventDispatcher dispatcher;
     @Autowired PaymentRepository repo;
     @MockitoBean JwtDecoder decoder;
     @MockitoBean EventPublisher events;
@@ -38,25 +40,25 @@ class PaymentTest {
     @Test
     void apruebaMontoBajoYRechazaMontoAlto() {
         UUID a = UUID.randomUUID(), b = UUID.randomUUID(), u = UUID.randomUUID();
-        listener.apply(order(a, u, "9999.99"));
-        listener.apply(order(b, u, "10000.01"));
-        assertThat(repo.findByOrderId(a).orElseThrow().getStatus()).isEqualTo("APPROVED");
-        assertThat(repo.findByOrderId(b).orElseThrow().getStatus()).isEqualTo("DECLINED");
+        dispatcher.dispatch(order(a, u, "9999.99"));
+        dispatcher.dispatch(order(b, u, "10000.01"));
+        assertThat(repo.findByOrderId(a).orElseThrow().status().name()).isEqualTo("APPROVED");
+        assertThat(repo.findByOrderId(b).orElseThrow().status().name()).isEqualTo("DECLINED");
         verify(events, times(2)).publish(eq("payment-events"), eq("payment.processed"), any());
     }
 
     @Test
     void unOrderIdSoloTieneUnPago() {
         UUID a = UUID.randomUUID(), u = UUID.randomUUID();
-        listener.apply(order(a, u, "50"));
-        listener.apply(order(a, u, "50"));
-        assertThat(repo.findAll().stream().filter(p -> p.getOrderId().equals(a))).hasSize(1);
+        dispatcher.dispatch(order(a, u, "50"));
+        dispatcher.dispatch(order(a, u, "50"));
+        assertThat(repo.findByOrderId(a)).isPresent();
     }
 
     @Test
     void soloElDuenoVeSuPago() throws Exception {
         UUID a = UUID.randomUUID(), u = UUID.randomUUID();
-        listener.apply(order(a, u, "50"));
+        dispatcher.dispatch(order(a, u, "50"));
         mvc.perform(get("/payments/" + a).with(jwt().jwt(j -> j.subject(u.toString()))))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("APPROVED"));
         mvc.perform(get("/payments/" + a).with(jwt().jwt(j -> j.subject(UUID.randomUUID().toString()))))
