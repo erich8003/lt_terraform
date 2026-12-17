@@ -64,22 +64,8 @@ Como desarrollador, quiero que reemplazar un detalle técnico (por ejemplo, el m
 
 ---
 
-### User Story 4 - La arquitectura se hace cumplir sola (Priority: P3)
 
-Como responsable del proyecto, quiero que las reglas de dependencia de la arquitectura se verifiquen automáticamente, para que no se degraden con el tiempo.
-
-**Why this priority**: Sin verificación automática la separación se erosiona; pero la reescritura entrega valor aun sin ella.
-
-**Independent Test**: Introducir deliberadamente una dependencia prohibida (dominio → framework) y comprobar que la verificación falla.
-
-**Acceptance Scenarios**:
-
-1. **Given** una dependencia del dominio hacia infraestructura, **When** se ejecuta la verificación de arquitectura, **Then** falla indicando la regla violada.
-2. **Given** el código final, **When** se ejecuta la verificación, **Then** pasa sin excepciones.
-
----
-
-### User Story 5 - El diseño cumple los principios SOLID (Priority: P2)
+### User Story 4 - El diseño cumple los principios SOLID (Priority: P2)
 
 Como responsable del proyecto, quiero que el código de los seis servicios cumpla los cinco principios SOLID de forma comprobable, para que sea fácil de entender, extender y probar.
 
@@ -119,7 +105,7 @@ Como responsable del proyecto, quiero que el código de los seis servicios cumpl
 - **FR-010**: La idempotencia de los consumidores, la validación del token en cada servicio, la autorización por rol y los límites de seguridad actuales MUST conservarse.
 - **FR-011**: Cada servicio MUST tener pruebas de dominio y de casos de uso que se ejecuten sin contexto de aplicación, base de datos ni mensajería, además de pruebas de adaptadores contra la infraestructura simulada que ya se usa.
 - **FR-012**: Las 31 pruebas existentes MUST seguir pasando o ser reemplazadas por pruebas de intención equivalente; la cobertura de comportamiento MUST NOT disminuir.
-- **FR-013**: Las reglas de dependencia (el dominio no depende de la aplicación ni de los adaptadores; la aplicación no depende de los adaptadores) MUST poder verificarse automáticamente y formar parte de la ejecución de pruebas.
+- **FR-013**: Las reglas de dependencia (el dominio no depende de la aplicación ni de los adaptadores; la aplicación no depende de los adaptadores) MUST cumplirse y comprobarse con una revisión de los `import` de cada paquete (búsqueda simple, sin herramientas adicionales).
 - **FR-014**: La documentación (README, arquitectura, plan y guía de desarrollo) MUST describir la nueva organización de cada servicio, en español.
 - **FR-015**: Los módulos de apoyo (webhook de alertas, exportador de métricas de colas) MUST quedar fuera del alcance mientras no contengan lógica de negocio.
 - **FR-016** (SOLID — responsabilidad única): cada clase MUST tener una sola razón para cambiar; en particular, los casos de uso hacen una operación de negocio, los adaptadores solo traducen y los manejadores atienden un único tipo de evento.
@@ -144,16 +130,16 @@ Como responsable del proyecto, quiero que el código de los seis servicios cumpl
 - **SC-001**: El flujo completo de punta a punta y la colección de pruebas de API dan resultados idénticos a los previos a la reescritura (0 diferencias de código de estado o estructura).
 - **SC-002**: 100% de las reglas de negocio listadas por servicio tienen al menos una prueba que corre sin infraestructura.
 - **SC-003**: Las pruebas de dominio y de casos de uso de un servicio se ejecutan en menos de 5 segundos, sin levantar contexto de aplicación.
-- **SC-004**: 0 dependencias del dominio hacia frameworks o infraestructura, comprobado automáticamente en cada ejecución de pruebas.
+- **SC-004**: 0 `import` de frameworks o infraestructura en el paquete de dominio de los seis servicios, comprobado con una búsqueda de texto.
 - **SC-005**: 0 cambios en rutas, esquemas de eventos, migraciones de base de datos y código de infraestructura respecto de la feature 001.
 - **SC-006**: Los seis servicios reconstruidos y redesplegados quedan listos y atendiendo tráfico, sin reinicios inesperados, tras el despliegue.
 - **SC-007**: Agregar el soporte para un tipo de evento nuevo en un servicio de prueba requiere agregar archivos, sin modificar los existentes (salvo el registro del manejador, si lo hubiera).
-- **SC-008**: Una revisión por principio (S, O, L, I, D) de los seis servicios no encuentra incumplimientos; los comprobables automáticamente (dependencias hacia abstracciones) se verifican en cada ejecución de pruebas, y el resto queda registrado en una lista de comprobación en la documentación.
+- **SC-008**: Una revisión por principio (S, O, L, I, D) de los seis servicios no encuentra incumplimientos; queda registrada en una lista de comprobación en la documentación.
 
 ## Assumptions
 
 - El destinatario principal de esta feature es el equipo de desarrollo; el "usuario" de las historias es quien mantiene el código, además de los consumidores externos que no deben notar cambios.
-- Se reutiliza la pila tecnológica ya decidida en la feature 001; no se agregan tecnologías nuevas sin consultarlo (la herramienta para verificar las reglas de arquitectura se decidirá en la planificación, con opciones).
+- Se reutiliza la pila tecnológica ya decidida en la feature 001; no se agregan tecnologías nuevas sin consultarlo.
 - Los seis servicios se reescriben todos; el orden de migración se define en el plan, con un servicio a la vez y la red de pruebas existente verde en cada paso.
 - El módulo compartido `common` sigue existiendo para lo que es técnico y transversal; lo que sea de negocio no se comparte entre servicios.
 - No hay datos productivos que migrar: el entorno es local y reproducible.
