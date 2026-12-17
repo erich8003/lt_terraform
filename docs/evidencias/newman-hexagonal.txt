@@ -1,8 +1,8 @@
-﻿node.exe : (node:19668) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+﻿node.exe : (node:17052) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
 En C:\Users\cygnus\AppData\Roaming\npm\newman.ps1: 24 Carácter: 5
 +     & "node$exe"  "$basedir/node_modules/newman/bin/newman.js" $args
 +     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:19668) [D...ts.F_OK instead:String) [], RemoteException
+    + CategoryInfo          : NotSpecified: ((node:17052) [D...ts.F_OK instead:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
 (Use `node --trace-deprecation ...` to show where the warning was created)
@@ -12,135 +12,108 @@ LT Microservicios (local)
 
 □ Seguridad
 └ Sin token -> 401
-  GET https://localhost:8443/products [401 Unauthorized, 329B, 273ms]
+  GET https://localhost:8443/products [401 Unauthorized, 328B, 49ms]
   √  Estado 401
 
 └ Token manipulado -> 401
-  GET https://localhost:8443/products [401 Unauthorized, 340B, 37ms]
+  GET https://localhost:8443/products [401 Unauthorized, 339B, 7ms]
   √  Estado 401
 
 └ Token expirado / emisor y audiencia ajenos -> 401
-  GET https://localhost:8443/users/me [401 Unauthorized, 353B, 26ms]
+  GET https://localhost:8443/users/me [401 Unauthorized, 352B, 10ms]
   √  Estado 401
 
 └ Ruta de pagos sin token -> 401
-  GET https://localhost:8443/payments/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 328B, 11ms]
+  GET https://localhost:8443/payments/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 328B, 8ms]
   √  Estado 401
 
 □ Auth
 └ Registrar usuario -> 201
-  POST https://localhost:8443/auth/register [201 Created, 727B, 2.9s]
+  POST https://localhost:8443/auth/register [201 Created, 726B, 140ms]
   √  Estado 201
 
 └ Registro duplicado -> 409
-  POST https://localhost:8443/auth/register [409 Conflict, 682B, 34ms]
+  POST https://localhost:8443/auth/register [409 Conflict, 681B, 15ms]
   √  Estado 409
 
 └ Contraseña corta -> 422
-  POST https://localhost:8443/auth/register [422 Unprocessable Entity (WebDAV) (RFC 4918), 745B, 38ms]
+  POST https://localhost:8443/auth/register [422 Unprocessable Entity (WebDAV) (RFC 4918), 744B, 10ms]
   √  Estado 422
 
 └ Login incorrecto -> 401
-  POST https://localhost:8443/auth/login [401 Unauthorized, 681B, 415ms]
+  POST https://localhost:8443/auth/login [401 Unauthorized, 680B, 81ms]
   √  Estado 401
 
 └ Login usuario -> token
-  POST https://localhost:8443/auth/login [200 OK, 1.27kB, 410ms]
+  POST https://localhost:8443/auth/login [200 OK, 1.27kB, 113ms]
   √  Estado 200
   √  Devuelve JWT
 
 └ Login administrador -> token
-  POST https://localhost:8443/auth/login [200 OK, 1.26kB, 83ms]
+  POST https://localhost:8443/auth/login [200 OK, 1.26kB, 105ms]
   √  Estado 200
 
 □ Usuarios
 └ Mi perfil con token válido -> 200
-  GET https://localhost:8443/users/me [200 OK, 767B, 349ms]
+  GET https://localhost:8443/users/me [200 OK, 764B, 16ms]
   √  Estado 200
   √  Perfil del usuario
 
 └ Actualizar teléfono -> 200
-  PATCH https://localhost:8443/users/me [200 OK, 777B, 400ms]
+  PATCH https://localhost:8443/users/me [200 OK, 775B, 85ms]
   √  Estado 200
   √  Teléfono guardado
 
 □ Productos
 └ Usuario normal no crea productos -> 403
-  POST https://localhost:8443/products [403 Forbidden, 668B, 810ms]
+  POST https://localhost:8443/products [403 Forbidden, 666B, 15ms]
   √  Estado 403
 
 └ Admin crea producto -> 201
-  POST https://localhost:8443/products [201 Created, 753B, 4.7s]
+  POST https://localhost:8443/products [201 Created, 751B, 21ms]
   √  Estado 201
 
 └ Admin crea producto caro -> 201
-  POST https://localhost:8443/products [201 Created, 776B, 27ms]
+  POST https://localhost:8443/products [201 Created, 776B, 19ms]
   √  Estado 201
 
 └ Listar productos -> 200
-  GET https://localhost:8443/products [200 OK, 1.01kB, 677ms]
+  GET https://localhost:8443/products [200 OK, 1.53kB, 18ms]
   √  Estado 200
   √  Hay productos
 
 └ Ver producto -> 200
-  GET https://localhost:8443/products/2cf56350-6f4c-49ed-8c58-6491cff3d1e2 [200 OK, 749B, 23ms]
+  GET https://localhost:8443/products/190d911f-a2ad-435b-bace-6ddb71e78565 [200 OK, 748B, 15ms]
   √  Estado 200
 
 └ Carga maliciosa bloqueada por el WAF -> 403
-  GET https://localhost:8443/products?q=<script>alert(1)</script> [200 OK, 1.01kB, 59ms]
-  1. Estado 403
+  GET https://localhost:8443/products?q=<script>alert(1)</script> [403 Forbidden, 343B, 5ms]
+  √  Estado 403
 
 □ Órdenes
 └ Crear orden (café x2) -> 202
-  POST https://localhost:8443/orders [202 Accepted, 885B, 3.2s]
+  POST https://localhost:8443/orders [202 Accepted, 883B, 49ms]
   √  Estado 202
   √  Estado CREATED y total 50
 
 └ Consultar orden hasta PAID
-  GET https://localhost:8443/orders/4a28b6f8-af9c-42e7-87b6-93740c77278f [200 OK, 875B, 721ms]
-  ┌
-  │ 'Using "postman.setNextRequest" is deprecated. Use "pm
-  │ .execution.setNextRequest()" instead.'
-  └
-
-Attempting to set next request to Consultar orden hasta PAID
-
-└ Consultar orden hasta PAID
-  GET https://localhost:8443/orders/4a28b6f8-af9c-42e7-87b6-93740c77278f [200 OK, 874B, 20ms]
-  ┌
-  │ 'Using "postman.setNextRequest" is deprecated. Use "pm
-  │ .execution.setNextRequest()" instead.'
-  └
-
-Attempting to set next request to Consultar orden hasta PAID
-
-└ Consultar orden hasta PAID
-  GET https://localhost:8443/orders/4a28b6f8-af9c-42e7-87b6-93740c77278f [200 OK, 874B, 21ms]
-  ┌
-  │ 'Using "postman.setNextRequest" is deprecated. Use "pm
-  │ .execution.setNextRequest()" instead.'
-  └
-
-Attempting to set next request to Consultar orden hasta PAID
-
-└ Consultar orden hasta PAID
-  GET https://localhost:8443/orders/4a28b6f8-af9c-42e7-87b6-93740c77278f [200 OK, 871B, 21ms]
+  GET https://localhost:8443/orders/62d19ef0-2c55-490b-a302-c90d9e5608c2 [200 OK, 871B, 17ms]
   √  Orden PAID
 
 └ Listar mis órdenes -> 200
-  GET https://localhost:8443/orders [200 OK, 873B, 31ms]
+  GET https://localhost:8443/orders [200 OK, 872B, 16ms]
   √  Estado 200
 
 └ Orden con producto inexistente -> 422
-  POST https://localhost:8443/orders [422 Unprocessable Entity (WebDAV) (RFC 4918), 743B, 37ms]
+  POST https://localhost:8443/orders [422 Unprocessable Entity (WebDAV) (RFC 4918), 743B, 30ms]
   √  Estado 422
 
 └ Crear orden que supera 10000 -> 202
-  POST https://localhost:8443/orders [202 Accepted, 892B, 63ms]
+  POST https://localhost:8443/orders [202 Accepted, 893B, 112ms]
   √  Estado 202
 
 └ Consultar orden hasta PAYMENT_FAILED
-  GET https://localhost:8443/orders/2119cc4c-a1d0-4702-a526-921eab379d82 [200 OK, 883B, 22ms]
+  GET https://localhost:8443/orders/98db6a62-b273-4007-bab1-89ed6ae3c1bf [200 OK, 883B, 20ms]
   ┌
   │ 'Using "postman.setNextRequest" is deprecated. Use "pm
   │ .execution.setNextRequest()" instead.'
@@ -149,7 +122,7 @@ Attempting to set next request to Consultar orden hasta PAID
 Attempting to set next request to Consultar orden hasta PAYMENT_FAILED
 
 └ Consultar orden hasta PAYMENT_FAILED
-  GET https://localhost:8443/orders/2119cc4c-a1d0-4702-a526-921eab379d82 [200 OK, 883B, 23ms]
+  GET https://localhost:8443/orders/98db6a62-b273-4007-bab1-89ed6ae3c1bf [200 OK, 883B, 21ms]
   ┌
   │ 'Using "postman.setNextRequest" is deprecated. Use "pm
   │ .execution.setNextRequest()" instead.'
@@ -158,7 +131,7 @@ Attempting to set next request to Consultar orden hasta PAYMENT_FAILED
 Attempting to set next request to Consultar orden hasta PAYMENT_FAILED
 
 └ Consultar orden hasta PAYMENT_FAILED
-  GET https://localhost:8443/orders/2119cc4c-a1d0-4702-a526-921eab379d82 [200 OK, 884B, 160ms]
+  GET https://localhost:8443/orders/98db6a62-b273-4007-bab1-89ed6ae3c1bf [200 OK, 882B, 16ms]
   ┌
   │ 'Using "postman.setNextRequest" is deprecated. Use "pm
   │ .execution.setNextRequest()" instead.'
@@ -167,53 +140,109 @@ Attempting to set next request to Consultar orden hasta PAYMENT_FAILED
 Attempting to set next request to Consultar orden hasta PAYMENT_FAILED
 
 └ Consultar orden hasta PAYMENT_FAILED
-  GET https://localhost:8443/orders/2119cc4c-a1d0-4702-a526-921eab379d82 [200 OK, 890B, 19ms]
+  GET https://localhost:8443/orders/98db6a62-b273-4007-bab1-89ed6ae3c1bf [200 OK, 882B, 16ms]
+  ┌
+  │ 'Using "postman.setNextRequest" is deprecated. Use "pm
+  │ .execution.setNextRequest()" instead.'
+  └
+
+Attempting to set next request to Consultar orden hasta PAYMENT_FAILED
+
+└ Consultar orden hasta PAYMENT_FAILED
+  GET https://localhost:8443/orders/98db6a62-b273-4007-bab1-89ed6ae3c1bf [200 OK, 882B, 15ms]
+  ┌
+  │ 'Using "postman.setNextRequest" is deprecated. Use "pm
+  │ .execution.setNextRequest()" instead.'
+  └
+
+Attempting to set next request to Consultar orden hasta PAYMENT_FAILED
+
+└ Consultar orden hasta PAYMENT_FAILED
+  GET https://localhost:8443/orders/98db6a62-b273-4007-bab1-89ed6ae3c1bf [200 OK, 882B, 15ms]
+  ┌
+  │ 'Using "postman.setNextRequest" is deprecated. Use "pm
+  │ .execution.setNextRequest()" instead.'
+  └
+
+Attempting to set next request to Consultar orden hasta PAYMENT_FAILED
+
+└ Consultar orden hasta PAYMENT_FAILED
+  GET https://localhost:8443/orders/98db6a62-b273-4007-bab1-89ed6ae3c1bf [200 OK, 882B, 14ms]
+  ┌
+  │ 'Using "postman.setNextRequest" is deprecated. Use "pm
+  │ .execution.setNextRequest()" instead.'
+  └
+
+Attempting to set next request to Consultar orden hasta PAYMENT_FAILED
+
+└ Consultar orden hasta PAYMENT_FAILED
+  GET https://localhost:8443/orders/98db6a62-b273-4007-bab1-89ed6ae3c1bf [200 OK, 881B, 16ms]
+  ┌
+  │ 'Using "postman.setNextRequest" is deprecated. Use "pm
+  │ .execution.setNextRequest()" instead.'
+  └
+
+Attempting to set next request to Consultar orden hasta PAYMENT_FAILED
+
+└ Consultar orden hasta PAYMENT_FAILED
+  GET https://localhost:8443/orders/98db6a62-b273-4007-bab1-89ed6ae3c1bf [200 OK, 881B, 16ms]
+  ┌
+  │ 'Using "postman.setNextRequest" is deprecated. Use "pm
+  │ .execution.setNextRequest()" instead.'
+  └
+
+Attempting to set next request to Consultar orden hasta PAYMENT_FAILED
+
+└ Consultar orden hasta PAYMENT_FAILED
+  GET https://localhost:8443/orders/98db6a62-b273-4007-bab1-89ed6ae3c1bf [200 OK, 881B, 14ms]
+  ┌
+  │ 'Using "postman.setNextRequest" is deprecated. Use "pm
+  │ .execution.setNextRequest()" instead.'
+  └
+
+Attempting to set next request to Consultar orden hasta PAYMENT_FAILED
+
+└ Consultar orden hasta PAYMENT_FAILED
+  GET https://localhost:8443/orders/98db6a62-b273-4007-bab1-89ed6ae3c1bf [200 OK, 888B, 16ms]
   √  Orden PAYMENT_FAILED
 
 □ Pagos
 └ Ver pago aprobado -> 200
-  GET https://localhost:8443/payments/4a28b6f8-af9c-42e7-87b6-93740c77278f [200 OK, 764B, 415ms]
+  GET https://localhost:8443/payments/62d19ef0-2c55-490b-a302-c90d9e5608c2 [200 OK, 762B, 17ms]
   √  Estado 200
   √  APPROVED
 
 └ Ver pago rechazado -> 200
-  GET https://localhost:8443/payments/2119cc4c-a1d0-4702-a526-921eab379d82 [200 OK, 766B, 313ms]
+  GET https://localhost:8443/payments/98db6a62-b273-4007-bab1-89ed6ae3c1bf [200 OK, 765B, 20ms]
   √  Estado 200
   √  DECLINED
 
 └ Pago de otro usuario -> 404
-  GET https://localhost:8443/payments/4a28b6f8-af9c-42e7-87b6-93740c77278f [404 Not Found, 671B, 29ms]
+  GET https://localhost:8443/payments/62d19ef0-2c55-490b-a302-c90d9e5608c2 [404 Not Found, 671B, 17ms]
   √  Estado 404
 
 □ Notificaciones
 └ Mis notificaciones -> 200
-  GET https://localhost:8443/notifications [200 OK, 1.46kB, 516ms]
+  GET https://localhost:8443/notifications [200 OK, 1.46kB, 24ms]
   √  Estado 200
   √  ORDER_CREATED, PAYMENT_APPROVED y PAYMENT_DECLINED
 
-┌─────────────────────────┬────────────────────┬────────────────────┐
-│                         │           executed │             failed │
-├─────────────────────────┼────────────────────┼────────────────────┤
-│              iterations │                  1 │                  0 │
-├─────────────────────────┼────────────────────┼────────────────────┤
-│                requests │                 34 │                  0 │
-├─────────────────────────┼────────────────────┼────────────────────┤
-│            test-scripts │                 34 │                  0 │
-├─────────────────────────┼────────────────────┼────────────────────┤
-│      prerequest-scripts │                  3 │                  0 │
-├─────────────────────────┼────────────────────┼────────────────────┤
-│              assertions │                 36 │                  1 │
-├─────────────────────────┴────────────────────┴────────────────────┤
-│ total run duration: 44.8s                                         │
-├───────────────────────────────────────────────────────────────────┤
-│ total data received: 6.97kB (approx)                              │
-├───────────────────────────────────────────────────────────────────┤
-│ average response time: 500ms [min: 11ms, max: 4.7s, s.d.: 1032ms] │
-└───────────────────────────────────────────────────────────────────┘
-
-[31m  # [39m[31m failure        [39m[31m detail                                                           [39m
-[90m    [39m[90m                [39m[90m                                                                  [39m
- 1.  AssertionError  Estado 403                                                       
-                     expected response to have status code 403 but got 200            
-                     at assertion:0 in test-script                                    
-                     inside "Productos / Carga maliciosa bloqueada por el WAF -> 403" 
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                38 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                38 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 3 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                36 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 24.5s                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 8.28kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 31ms [min: 5ms, max: 140ms, s.d.: 34ms] │
+└────────────────────────────────────────────────────────────────┘

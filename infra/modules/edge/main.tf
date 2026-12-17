@@ -154,6 +154,11 @@ resource "helm_release" "ingress_nginx" {
         "enable-modsecurity"           = "true"
         "enable-owasp-modsecurity-crs" = "true"
         "limit-req-status-code"        = "429"
+        # Con allow-snippet-annotations=false la anotación del Ingress se ignora;
+        # sin esto el motor queda en DetectionOnly (detecta pero no bloquea).
+        # La API usa PUT/PATCH/DELETE: el CRS solo permite GET HEAD POST OPTIONS por defecto.
+        # Sin comillas simples: el valor va dentro de modsecurity_rules '...' de nginx.
+        "modsecurity-snippet" = "SecRuleEngine On\nSecRequestBodyAccess On\nSecAction \"id:900200,phase:1,nolog,pass,t:none,setvar:tx.allowed_methods=GET HEAD POST OPTIONS PUT PATCH DELETE\""
       }
       extraArgs = { "default-ssl-certificate" = "${var.namespace}/gateway-tls" }
       resources = {
@@ -174,7 +179,6 @@ resource "kubernetes_ingress_v1" "gateway" {
     annotations = {
       "nginx.ingress.kubernetes.io/enable-modsecurity"      = "true"
       "nginx.ingress.kubernetes.io/enable-owasp-core-rules" = "true"
-      "nginx.ingress.kubernetes.io/modsecurity-snippet"     = "SecRuleEngine On\nSecRequestBodyAccess On"
       "nginx.ingress.kubernetes.io/limit-rps"               = tostring(var.rps_limit)
       "nginx.ingress.kubernetes.io/ssl-redirect"            = "true"
       "nginx.ingress.kubernetes.io/backend-protocol"        = "HTTP"

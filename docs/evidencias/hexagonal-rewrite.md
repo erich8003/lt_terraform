@@ -36,9 +36,9 @@ Las pruebas de dominio y de casos de uso no levantan Spring ni base de datos (SC
 
 ## Flujo de punta a punta (SC-001)
 
-Colección Newman completa: [newman-hexagonal.txt](newman-hexagonal.txt): 34 peticiones, 36 aserciones, **35 correctas, 1 fallida**.
+Colección Newman completa: [newman-hexagonal.txt](newman-hexagonal.txt): 38 peticiones, 36 aserciones, **36 correctas, 0 fallidas**.
 
-La aserción fallida es *"Carga maliciosa bloqueada por el WAF → 403"* (recibió 200). No está relacionada con la reescritura (el WAF es el ingress-nginx del borde): el motor ModSecurity está en `DetectionOnly` — el `modsecurity.conf` base fija `SecRuleEngine DetectionOnly` y el `SecRuleEngine On` del snippet del Ingress no lo sobreescribe. El WAF detecta (quedan registros en su auditoría) pero no bloquea. Es un defecto previo, anotado como pendiente.
+El WAF ahora bloquea la carga maliciosa (403). Antes esa aserción fallaba: ModSecurity estaba en `DetectionOnly` porque la anotación `modsecurity-snippet` del Ingress se ignora con `allow-snippet-annotations=false`. Se movió `SecRuleEngine On` al ConfigMap del controlador (`infra/modules/edge/main.tf`) y se habilitaron PUT/PATCH/DELETE en `tx.allowed_methods`, que el CRS bloquea por defecto. Comprobado a mano: XSS codificado, SQLi y path traversal → 403; tráfico normal y PATCH legítimo → 200.
 
 Resto del flujo correcto: 401 sin token, 403 de usuario normal al crear producto, registro, login, perfil, productos, orden → pago (aprobado y rechazado) → notificaciones, y 404 al leer recursos de otro usuario.
 
