@@ -44,13 +44,13 @@ description: "Tareas de la reescritura hexagonal + SOLID"
 
 ### 3.2 notification
 
-- [ ] T015 [US2] Crear `notification/domain/Notification.java` y `NotificationType` en `services/notification/src/main/java/lt/platform/notification/domain/`
-- [ ] T016 [P] [US2] Puertos en `notification/application/port/`: `NotificationRepository` y `ReceiptStorage`
-- [ ] T017 [US2] Casos de uso en `notification/application/`: `RegisterNotification` (por evento: creada, pago aprobado/rechazado; guarda recibo si aplica, tolerando fallo del almacén) y `ListNotifications`
-- [ ] T018 [US2] Adaptadores de salida: `notification/adapter/out/persistence/` (entidad JPA + mapeo a mano) y `notification/adapter/out/storage/S3ReceiptStorage.java`
-- [ ] T019 [US2] Un manejador por evento en `notification/adapter/in/messaging/` (`OrderCreatedHandler`, `PaymentProcessedHandler`, etc.) y listener que delega en `EventDispatcher`; eliminar `EventsListener` con su `switch`
-- [ ] T020 [US2] Mover `NotificationController` a `notification/adapter/in/web/` (misma ruta y JSON)
-- [ ] T021 [P] [US2] Pruebas sin Spring (`NotificationDomainTest`, `RegisterNotificationTest`) de dominio y de `RegisterNotification` (incluye fallo del almacén de recibos); adaptar `NotificationTest` y ejecutar `mvn test` del módulo
+- [X] T015 [US2] Crear `notification/domain/Notification.java` y `NotificationType` en `services/notification/src/main/java/lt/platform/notification/domain/`
+- [X] T016 [P] [US2] Puertos en `notification/application/port/`: `NotificationRepository` y `ReceiptStorage`
+- [X] T017 [US2] Casos de uso en `notification/application/`: `RegisterNotification` (por evento: creada, pago aprobado/rechazado; guarda recibo si aplica, tolerando fallo del almacén) y `ListNotifications`
+- [X] T018 [US2] Adaptadores de salida: `notification/adapter/out/persistence/` (entidad JPA + mapeo a mano) y `notification/adapter/out/storage/S3ReceiptStorage.java`
+- [X] T019 [US2] Un manejador por evento en `notification/adapter/in/messaging/` (`OrderCreatedHandler`, `PaymentProcessedHandler`, etc.) y listener que delega en `EventDispatcher`; eliminar `EventsListener` con su `switch`
+- [X] T020 [US2] Mover `NotificationController` a `notification/adapter/in/web/` (misma ruta y JSON)
+- [X] T021 [P] [US2] Pruebas sin Spring (`NotificationDomainTest`, `RegisterNotificationTest`) de dominio y de `RegisterNotification` (incluye fallo del almacén de recibos); adaptar `NotificationTest` y ejecutar `mvn test` del módulo
 
 ### 3.3 user
 
