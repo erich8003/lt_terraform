@@ -1,0 +1,58 @@
+﻿US1 Seguridad - 2026-12-22T09:07:02
+node.exe : (node:23800) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+En C:\Users\cygnus\AppData\Roaming\npm\newman.ps1: 24 Carácter: 5
++     & "node$exe"  "$basedir/node_modules/newman/bin/newman.js" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:23800) [D...ts.F_OK instead:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+LT Microservicios (local)
+
+□ Seguridad
+└ Sin token -> 401
+  GET https://localhost:8443/products [401 Unauthorized, 328B, 74ms]
+  √  Estado 401
+
+└ Token manipulado -> 401
+  GET https://localhost:8443/products [401 Unauthorized, 339B, 10ms]
+  √  Estado 401
+
+└ Token expirado / emisor y audiencia ajenos -> 401
+  GET https://localhost:8443/users/me [401 Unauthorized, 352B, 7ms]
+  √  Estado 401
+
+└ Ruta de pagos sin token -> 401
+  GET https://localhost:8443/payments/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 328B, 9ms]
+  √  Estado 401
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                4 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │                4 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │                4 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 415ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 139B (approx)                            │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 25ms [min: 7ms, max: 74ms, s.d.: 28ms] │
+└───────────────────────────────────────────────────────────────┘
+
+== Verificación en logs: peticiones rechazadas no llegan a los servicios ==
+Ruta marcada: /products/marca-rechazo-26858
+sin token -> 401
+token falso -> 401
+apariciones en logs de product: 0
+apariciones en logs de auth:    0
+apariciones en logs de user:    0
+(0 = la petición se rechazó en el borde y nunca llegó al servicio)

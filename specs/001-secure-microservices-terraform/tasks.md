@@ -93,7 +93,7 @@ description: "Lista de tareas: arquitectura de microservicios segura con Terrafo
 - [X] T031 [US1] Añadir a `infra/modules/edge/` Kong OSS en modo DB-less: rutas públicas `/auth/register` y `/auth/login`, resto de rutas con plugin `jwt` (RS256, verificación de `exp` e `iss`) y `rate-limiting`, usando la clave pública de T008, más una validación de `aud` (e `iss`) sobre los claims ya verificados con el plugin `post-function` de Kong OSS, que corre después de `jwt` (FR-004; confirmar el orden de plugins al implementar)
 - [X] T032 [US1] Desplegar Auth y User con el módulo de T013 en `infra/envs/local/main.tf` (clave privada solo para Auth, usuarios de base propios, SA propios)
 - [X] T033 [US1] Verificar aislamiento: prueba en `tests/static/test_network_isolation.ps1` que confirme que Postgres, Redis y servicios no responden desde fuera del clúster, que solo el gateway llega a `apps`, que las credenciales de un servicio no abren la base de otro (FR-009) y que los puertos 4566, 3000 y 16686 no escuchan en el anfitrión salvo durante un port-forward explícito
-- [ ] T034 [US1] Ejecutar la carpeta "Seguridad" con Newman y guardar la salida en `docs/evidencias/us1-seguridad.txt`, junto con la verificación en los logs de Auth/User de que las peticiones rechazadas no llegaron a los servicios (SC-001)
+- [X] T034 [US1] Ejecutar la carpeta "Seguridad" con Newman y guardar la salida en `docs/evidencias/us1-seguridad.txt`, junto con la verificación en los logs de Auth/User de que las peticiones rechazadas no llegaron a los servicios (SC-001)
 
 **Checkpoint**: US1 funcional y verificable de forma independiente (MVP)
 
@@ -125,7 +125,7 @@ description: "Lista de tareas: arquitectura de microservicios segura con Terrafo
 - [X] T047 [P] [US2] Crear `Dockerfile` de Product, Order, Payment y Notification en `services/{product,order,payment,notification}/Dockerfile`
 - [X] T048 [US2] Desplegar los cuatro servicios con el módulo de T013 y añadir sus rutas protegidas en Kong (`infra/modules/edge/`, `infra/envs/local/main.tf`) con NetworkPolicies de Order → Product
 - [X] T049 [US2] Prueba de mensajería resiliente en `tests/static/test_resilience.ps1`: escalar Payment a 0, crear orden, recuperar y confirmar `PAID`; forzar fallos y confirmar mensaje en DLQ
-- [ ] T050 [US2] Ejecutar "Flujo de compra" con Newman y guardar la salida en `docs/evidencias/us2-flujo-compra.txt`
+- [X] T050 [US2] Ejecutar "Flujo de compra" con Newman y guardar la salida en `docs/evidencias/us2-flujo-compra.txt`
 
 **Checkpoint**: US1 y US2 funcionan; flujo de compra completo en < 1 min (SC-002)
 
@@ -158,8 +158,8 @@ description: "Lista de tareas: arquitectura de microservicios segura con Terrafo
 - [X] T058 [P] [US3] Configurar en `infra/envs/local/main.tf` mínimos de 2 réplicas, máximos de 4 y umbral de CPU del HPA por servicio, `topologySpreadConstraints` y PodDisruptionBudget en `charts/microservice/`
 - [X] T059 [P] [US3] Crear `tests/load/orders.js` (k6: login, creación de órdenes con carga creciente) y `tests/load/run-load.ps1` que ejecute k6 en Docker y registre réplicas con `kubectl get hpa -w`
 - [X] T060 [P] [US3] Crear `tests/load/zone-failure.ps1`: `docker stop` del nodo worker de `zone-b`, sondeo continuo de `/products` y medición de la interrupción (< 2 min), y restauración del nodo
-- [ ] T061 [US3] Ejecutar ambas pruebas y guardar resultados en `docs/evidencias/us3-escalado.txt` y `docs/evidencias/us3-zona.txt` (SC-003, SC-004)
-- [ ] T062 [US3] Verificar y documentar que las réplicas quedan repartidas entre `zone-a` y `zone-b` (`kubectl get pods -o wide`) en `docs/evidencias/us3-distribucion.txt`
+- [X] T061 [US3] Ejecutar ambas pruebas y guardar resultados en `docs/evidencias/us3-escalado.txt` y `docs/evidencias/us3-zona.txt` (SC-003, SC-004)
+- [X] T062 [US3] Verificar y documentar que las réplicas quedan repartidas entre `zone-a` y `zone-b` (`kubectl get pods -o wide`) en `docs/evidencias/us3-distribucion.txt`
 
 **Checkpoint**: Escalado y disponibilidad demostrados con evidencia
 
@@ -177,7 +177,7 @@ description: "Lista de tareas: arquitectura de microservicios segura con Terrafo
 - [X] T066 [P] [US4] Crear receptor webhook local en `infra/modules/observability/webhook.tf` (Deployment sencillo que registre cada alerta) y configurarlo en Alertmanager
 - [X] T067 [P] [US4] Crear panel Grafana en `infra/modules/observability/dashboards/platform.json` (peticiones, errores, latencia, réplicas, colas por servicio)
 - [ ] T068 [US4] Verificar trazas end-to-end Gateway → Order → mensajería → Payment en Jaeger y que los logs en Loki no contengan tokens ni contraseñas (`tests/static/test_log_hygiene.ps1`, FR-022); solo en perfil `full`
-- [ ] T069 [US4] Provocar un error 5xx y saturación, confirmar la alarma y el registro del webhook en < 5 min y guardar capturas/salidas en `docs/evidencias/us4-observabilidad.txt` (SC-005)
+- [X] T069 [US4] Provocar un error 5xx y saturación, confirmar la alarma y el registro del webhook en < 5 min y guardar capturas/salidas en `docs/evidencias/us4-observabilidad.txt` (SC-005)
 
 **Checkpoint**: Todas las historias funcionan y son observables
 

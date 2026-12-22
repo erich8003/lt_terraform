@@ -1,0 +1,750 @@
+﻿
+===== terraform fmt -check -recursive =====
+
+resultado: OK
+
+===== terraform init -backend=false (validaciÃ³n) =====
+Initializing modules...
+
+Initializing provider plugins...
+- Reusing version 2.38.0 of hashicorp/kubernetes from the dependency lock file
+- Reusing version 2.17.0 of hashicorp/helm from the dependency lock file
+- Reusing version 5.100.0 of hashicorp/aws from the dependency lock file
+- Reusing version 4.4.2 of hashicorp/tls from the dependency lock file
+- Reusing version 2.9.1 of hashicorp/local from the dependency lock file
+- Reusing version 3.9.1 of hashicorp/random from the dependency lock file
+- Reusing version 0.13.0 of tehcyx/kind from the dependency lock file
+- Using previously-installed hashicorp/random v3.9.1
+- Using previously-installed tehcyx/kind v0.13.0
+- Using previously-installed hashicorp/kubernetes v2.38.0
+- Using previously-installed hashicorp/helm v2.17.0
+- Using previously-installed hashicorp/aws v5.100.0
+- Using previously-installed hashicorp/tls v4.4.2
+- Using previously-installed hashicorp/local v2.9.1
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+
+resultado: OK
+
+===== terraform validate =====
+Success! The configuration is valid.
+
+
+resultado: OK
+
+===== tflint =====
+
+resultado: OK
+
+===== checkov (IaC) =====
+uv : Asociación de archivo no encontrada para la extensión .py
+En C:\Users\cygnus\proyectos\lt_terraform\tests\static\run-static.ps1: 24 Carácter: 24
++ ... ov (IaC)' { uv tool run --from checkov checkov -d $root/infra --quiet ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Asociación de a...a extensión .py:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+terraform scan results:
+
+Passed checks: 99, Failed checks: 8, Skipped checks: 0, Parsing errors: 1
+
+Check: CKV_K8S_43: "Image should use digest"
+	FAILED for resource: module.data.kubernetes_deployment_v1.redis
+	File: \modules\data\main.tf:243-310
+	Calling File: \envs\local\main.tf:91-102
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/bc-k8s-39
+Check: CKV_K8S_15: "Image Pull Policy should be Always"
+	FAILED for resource: module.data.kubernetes_deployment_v1.redis
+	File: \modules\data\main.tf:243-310
+	Calling File: \envs\local\main.tf:91-102
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/bc-k8s-14
+Check: CKV_K8S_35: "Prefer using secrets as files over secrets as environment variables"
+	FAILED for resource: module.data.kubernetes_deployment_v1.redis
+	File: \modules\data\main.tf:243-310
+	Calling File: \envs\local\main.tf:91-102
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/bc-k8s-33
+Check: CKV2_AWS_62: "Ensure S3 buckets should have event notifications enabled"
+	FAILED for resource: module.messaging.aws_s3_bucket.receipts
+	File: \modules\messaging\main.tf:126-132
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-62
+Check: CKV2_AWS_61: "Ensure that an S3 bucket has a lifecycle configuration"
+	FAILED for resource: module.messaging.aws_s3_bucket.receipts
+	File: \modules\messaging\main.tf:126-132
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61
+Check: CKV_AWS_18: "Ensure the S3 bucket has access logging enabled"
+	FAILED for resource: module.messaging.aws_s3_bucket.receipts
+	File: \modules\messaging\main.tf:126-132
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging
+Check: CKV_AWS_144: "Ensure that S3 bucket has cross-region replication enabled"
+	FAILED for resource: module.messaging.aws_s3_bucket.receipts
+	File: \modules\messaging\main.tf:126-132
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-bucket-has-cross-region-replication-enabled
+Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
+	FAILED for resource: module.messaging.aws_s3_bucket.receipts
+	File: \modules\messaging\main.tf:126-132
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default
+
+
+resultado: FALLO (1)
+
+===== terraform plan (revisar antes de aplicar) =====
+module.cluster.random_id.etcd_key: Refreshing state... [id=<redactado>]
+module.cluster.local_sensitive_file.encryption_config[0]: Refreshing state... [id=<redactado>]
+module.cluster.kind_cluster.this: Refreshing state... [id=lt-microservices-]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+╷
+│ Warning: Resource targeting is in effect
+│ 
+│ You are creating a plan with the -target option, which means that the
+│ result of this plan may not represent all of the changes requested by the
+│ current configuration.
+│ 
+│ The -target option is not for routine use, and is provided only for
+│ exceptional situations such as recovering from errors or mistakes, or when
+│ Terraform specifically suggests to use it as part of an error message.
+╵
+
+resultado: OK
+
+===== Maven: compilaciÃ³n y pruebas unitarias (Java 21) =====
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] lt-services                                                        [pom]
+[INFO] lt-common                                                          [jar]
+[INFO] auth                                                               [jar]
+[INFO] user                                                               [jar]
+[INFO] product                                                            [jar]
+[INFO] order                                                              [jar]
+[INFO] payment                                                            [jar]
+[INFO] notification                                                       [jar]
+[INFO] alert-webhook                                                      [jar]
+[INFO] queue-exporter                                                     [jar]
+[INFO] 
+[INFO] ----------------------< lt.platform:lt-services >-----------------------
+[INFO] Building lt-services 1.0.0                                        [1/10]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -----------------------< lt.platform:lt-common >------------------------
+[INFO] Building lt-common 1.0.0                                          [2/10]
+[INFO]   from common\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ lt-common ---
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ lt-common ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ lt-common ---
+[INFO] skip non existing resourceDirectory C:\Users\cygnus\proyectos\lt_terraform\services\common\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ lt-common ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ lt-common ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running lt.platform.common.events.EventDispatcherTest
+09:58:56.510 [main] INFO lt.platform.common.events.EventDispatcher -- Evento sin manejador ignorado type=otro
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.399 s -- in lt.platform.common.events.EventDispatcherTest
+[INFO] Running lt.platform.common.security.JwtValidationTest
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.685 s -- in lt.platform.common.security.JwtValidationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --------------------------< lt.platform:auth >--------------------------
+[INFO] Building auth 1.0.0                                               [3/10]
+[INFO]   from auth\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ auth ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ auth ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ auth ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ auth ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ auth ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running lt.platform.auth.application.AuthUseCasesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.288 s -- in lt.platform.auth.application.AuthUseCasesTest
+[INFO] Running lt.platform.auth.AuthApiTest
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+09:58:59.682 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [lt.platform.auth.AuthApiTest]: AuthApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+09:58:59.960 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration lt.platform.auth.AuthApplication for test class lt.platform.auth.AuthApiTest
+{"@timestamp":"2026-12-22T12:59:01.439247300Z","log":{"level":"INFO","logger":"lt.platform.auth.AuthApiTest"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Starting AuthApiTest using Java 21.0.13.1 with PID 19164 (started by cygnus in C:\\Users\\cygnus\\proyectos\\lt_terraform\\services\\auth)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:01.456595400Z","log":{"level":"INFO","logger":"lt.platform.auth.AuthApiTest"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"No active profile set, falling back to 1 default profile: \"default\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:02.961392700Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Bootstrapping Spring Data JPA repositories in DEFAULT mode.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:03.076760900Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Finished Spring Data repository scanning in 93 ms. Found 2 JPA repository interfaces.","ecs":{"version":"8.11"}}
+mvn : Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases 
+of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: 
+https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+En C:\Users\cygnus\proyectos\lt_terraform\tests\static\run-static.ps1: 26 Carácter: 60
++ ... s unitarias (Java 21)' { mvn -B -ntp -f $root/services/pom.xml test }
++                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Mockito is curr...ockito.html#0.3:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has 
+been appended
+WARNING: A Java agent has been loaded dynamically 
+(C:\Users\cygnus\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+{"@timestamp":"2026-12-22T12:59:07.868801700Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Starting...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:08.393022500Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.pool.HikariPool"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:auth user=SA","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:08.404377700Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Start completed.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:08.504692600Z","log":{"level":"INFO","logger":"org.flywaydb.core.FlywayExecutor"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Database: jdbc:h2:mem:auth (H2 2.3)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:08.635627200Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Schema history table \"PUBLIC\".\"flyway_schema_history\" does not exist yet","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:08.641004900Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbValidate"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Successfully validated 1 migration (execution time 00:00.048s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:08.668240200Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Creating Schema History table \"PUBLIC\".\"flyway_schema_history\" ...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:08.761917300Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Current version of schema \"PUBLIC\": << Empty Schema >>","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:08.780842200Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Migrating schema \"PUBLIC\" to version \"1 - init\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:08.840865900Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Successfully applied 1 migration to schema \"PUBLIC\", now at version v1 (execution time 00:00.015s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:09.365406100Z","log":{"level":"INFO","logger":"org.hibernate.jpa.internal.util.LogHelper"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000204: Processing PersistenceUnitInfo [name: default]","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:09.626939600Z","log":{"level":"INFO","logger":"org.hibernate.Version"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000412: Hibernate ORM core version 6.6.53.Final","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:09.830783Z","log":{"level":"INFO","logger":"org.hibernate.cache.internal.RegionFactoryInitiator"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000026: Second-level cache disabled","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:10.153856100Z","log":{"level":"INFO","logger":"org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"No LoadTimeWeaver setup: ignoring JPA class transformer","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:10.371986700Z","log":{"level":"INFO","logger":"org.hibernate.orm.connections.pooling"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH10001005: Database info:\n\tDatabase JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']\n\tDatabase driver: undefined/unknown\n\tDatabase version: 2.3.232\n\tAutocommit mode: undefined/unknown\n\tIsolation level: undefined/unknown\n\tMinimum pool size: undefined/unknown\n\tMaximum pool size: undefined/unknown","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:11.813247900Z","log":{"level":"INFO","logger":"org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:11.819249800Z","log":{"level":"INFO","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initialized JPA EntityManagerFactory for persistence unit 'default'","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:13.875824100Z","log":{"level":"INFO","logger":"org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Exposing 1 endpoint beneath base path ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:14.867450800Z","log":{"level":"INFO","logger":"org.springframework.boot.test.mock.web.SpringBootMockServletContext"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initializing Spring TestDispatcherServlet ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:14.867450800Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initializing Servlet ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:14.871385200Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Completed initialization in 4 ms","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:14.992442900Z","log":{"level":"INFO","logger":"lt.platform.auth.AuthApiTest"},"process":{"pid":19164,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Started AuthApiTest in 14.692 seconds (process running for 16.942)","ecs":{"version":"8.11"}}
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.37 s -- in lt.platform.auth.AuthApiTest
+[INFO] Running lt.platform.auth.domain.CredentialDomainTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in lt.platform.auth.domain.CredentialDomainTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --------------------------< lt.platform:user >--------------------------
+[INFO] Building user 1.0.0                                               [4/10]
+[INFO]   from user\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ user ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ user ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ user ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ user ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ user ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running lt.platform.user.application.ProfileUseCasesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.282 s -- in lt.platform.user.application.ProfileUseCasesTest
+[INFO] Running lt.platform.user.domain.ProfileDomainTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in lt.platform.user.domain.ProfileDomainTest
+[INFO] Running lt.platform.user.UserApiTest
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+09:59:19.096 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [lt.platform.user.UserApiTest]: UserApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+09:59:19.368 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration lt.platform.user.UserApplication for test class lt.platform.user.UserApiTest
+{"@timestamp":"2026-12-22T12:59:20.340011100Z","log":{"level":"INFO","logger":"lt.platform.user.UserApiTest"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Starting UserApiTest using Java 21.0.13.1 with PID 11692 (started by cygnus in C:\\Users\\cygnus\\proyectos\\lt_terraform\\services\\user)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:20.354066400Z","log":{"level":"INFO","logger":"lt.platform.user.UserApiTest"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"No active profile set, falling back to 1 default profile: \"default\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:21.807979200Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Bootstrapping Spring Data JPA repositories in DEFAULT mode.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:21.934662500Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Finished Spring Data repository scanning in 101 ms. Found 2 JPA repository interfaces.","ecs":{"version":"8.11"}}
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of 
+the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: 
+https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically 
+(C:\Users\cygnus\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has 
+been appended
+{"@timestamp":"2026-12-22T12:59:26.496470500Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Starting...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:26.948135600Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.pool.HikariPool"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:user user=SA","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:26.952927900Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Start completed.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:27.032611800Z","log":{"level":"INFO","logger":"org.flywaydb.core.FlywayExecutor"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Database: jdbc:h2:mem:user (H2 2.3)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:27.127010700Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Schema history table \"PUBLIC\".\"flyway_schema_history\" does not exist yet","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:27.133534800Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbValidate"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Successfully validated 1 migration (execution time 00:00.032s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:27.151411300Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Creating Schema History table \"PUBLIC\".\"flyway_schema_history\" ...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:27.231296600Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Current version of schema \"PUBLIC\": << Empty Schema >>","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:27.241540200Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Migrating schema \"PUBLIC\" to version \"1 - init\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:27.277491600Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Successfully applied 1 migration to schema \"PUBLIC\", now at version v1 (execution time 00:00.009s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:27.786876600Z","log":{"level":"INFO","logger":"org.hibernate.jpa.internal.util.LogHelper"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000204: Processing PersistenceUnitInfo [name: default]","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:28.025544600Z","log":{"level":"INFO","logger":"org.hibernate.Version"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000412: Hibernate ORM core version 6.6.53.Final","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:28.253586500Z","log":{"level":"INFO","logger":"org.hibernate.cache.internal.RegionFactoryInitiator"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000026: Second-level cache disabled","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:28.535028300Z","log":{"level":"INFO","logger":"org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"No LoadTimeWeaver setup: ignoring JPA class transformer","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:28.712222900Z","log":{"level":"INFO","logger":"org.hibernate.orm.connections.pooling"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH10001005: Database info:\n\tDatabase JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']\n\tDatabase driver: undefined/unknown\n\tDatabase version: 2.3.232\n\tAutocommit mode: undefined/unknown\n\tIsolation level: undefined/unknown\n\tMinimum pool size: undefined/unknown\n\tMaximum pool size: undefined/unknown","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:29.993260800Z","log":{"level":"INFO","logger":"org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:29.999686400Z","log":{"level":"INFO","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initialized JPA EntityManagerFactory for persistence unit 'default'","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:31.571538100Z","log":{"level":"INFO","logger":"org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Exposing 1 endpoint beneath base path ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:32.618120400Z","log":{"level":"INFO","logger":"org.springframework.boot.test.mock.web.SpringBootMockServletContext"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initializing Spring TestDispatcherServlet ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:32.619121400Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initializing Servlet ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:32.620124700Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Completed initialization in 1 ms","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:32.771835Z","log":{"level":"INFO","logger":"lt.platform.user.UserApiTest"},"process":{"pid":11692,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Started UserApiTest in 13.133 seconds (process running for 15.286)","ecs":{"version":"8.11"}}
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.43 s -- in lt.platform.user.UserApiTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] ------------------------< lt.platform:product >-------------------------
+[INFO] Building product 1.0.0                                            [5/10]
+[INFO]   from product\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ product ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ product ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ product ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ product ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ product ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running lt.platform.product.application.ProductUseCasesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.275 s -- in lt.platform.product.application.ProductUseCasesTest
+[INFO] Running lt.platform.product.domain.ProductDomainTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in lt.platform.product.domain.ProductDomainTest
+[INFO] Running lt.platform.product.ProductApiTest
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+09:59:36.636 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [lt.platform.product.ProductApiTest]: ProductApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+09:59:36.914 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration lt.platform.product.ProductApplication for test class lt.platform.product.ProductApiTest
+{"@timestamp":"2026-12-22T12:59:37.887541800Z","log":{"level":"INFO","logger":"lt.platform.product.ProductApiTest"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Starting ProductApiTest using Java 21.0.13.1 with PID 25776 (started by cygnus in C:\\Users\\cygnus\\proyectos\\lt_terraform\\services\\product)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:37.901679800Z","log":{"level":"INFO","logger":"lt.platform.product.ProductApiTest"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"No active profile set, falling back to 1 default profile: \"default\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:39.394740200Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Multiple Spring Data modules found, entering strict repository configuration mode","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:39.395749700Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Bootstrapping Spring Data JPA repositories in DEFAULT mode.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:39.725671300Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Finished Spring Data repository scanning in 307 ms. Found 2 JPA repository interfaces.","ecs":{"version":"8.11"}}
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of 
+the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: 
+https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has 
+been appended
+WARNING: A Java agent has been loaded dynamically 
+(C:\Users\cygnus\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+{"@timestamp":"2026-12-22T12:59:43.204270100Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Starting...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:43.480327200Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.pool.HikariPool"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:product user=SA","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:43.484613800Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Start completed.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:43.560527800Z","log":{"level":"INFO","logger":"org.flywaydb.core.FlywayExecutor"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Database: jdbc:h2:mem:product (H2 2.3)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:43.632909Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Schema history table \"PUBLIC\".\"flyway_schema_history\" does not exist yet","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:43.636830Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbValidate"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Successfully validated 1 migration (execution time 00:00.023s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:43.649797400Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Creating Schema History table \"PUBLIC\".\"flyway_schema_history\" ...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:43.700698400Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Current version of schema \"PUBLIC\": << Empty Schema >>","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:43.713148200Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Migrating schema \"PUBLIC\" to version \"1 - init\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:43.744527900Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Successfully applied 1 migration to schema \"PUBLIC\", now at version v1 (execution time 00:00.009s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:44.058882600Z","log":{"level":"INFO","logger":"org.hibernate.jpa.internal.util.LogHelper"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000204: Processing PersistenceUnitInfo [name: default]","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:44.273823200Z","log":{"level":"INFO","logger":"org.hibernate.Version"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000412: Hibernate ORM core version 6.6.53.Final","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:44.432437500Z","log":{"level":"INFO","logger":"org.hibernate.cache.internal.RegionFactoryInitiator"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000026: Second-level cache disabled","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:44.773489200Z","log":{"level":"INFO","logger":"org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"No LoadTimeWeaver setup: ignoring JPA class transformer","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:44.961068500Z","log":{"level":"INFO","logger":"org.hibernate.orm.connections.pooling"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH10001005: Database info:\n\tDatabase JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']\n\tDatabase driver: undefined/unknown\n\tDatabase version: 2.3.232\n\tAutocommit mode: undefined/unknown\n\tIsolation level: undefined/unknown\n\tMinimum pool size: undefined/unknown\n\tMaximum pool size: undefined/unknown","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:46.233420900Z","log":{"level":"INFO","logger":"org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:46.239179300Z","log":{"level":"INFO","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initialized JPA EntityManagerFactory for persistence unit 'default'","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:48.590501200Z","log":{"level":"INFO","logger":"org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Exposing 1 endpoint beneath base path ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:50.092232800Z","log":{"level":"INFO","logger":"org.springframework.boot.test.mock.web.SpringBootMockServletContext"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initializing Spring TestDispatcherServlet ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:50.092750200Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initializing Servlet ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:50.094768200Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Completed initialization in 2 ms","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:50.291250300Z","log":{"level":"INFO","logger":"lt.platform.product.ProductApiTest"},"process":{"pid":25776,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Started ProductApiTest in 13.103 seconds (process running for 15.299)","ecs":{"version":"8.11"}}
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.15 s -- in lt.platform.product.ProductApiTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] -------------------------< lt.platform:order >--------------------------
+[INFO] Building order 1.0.0                                              [6/10]
+[INFO]   from order\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ order ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ order ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ order ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ order ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ order ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running lt.platform.order.application.OrderUseCasesTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.311 s -- in lt.platform.order.application.OrderUseCasesTest
+[INFO] Running lt.platform.order.domain.OrderDomainTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in lt.platform.order.domain.OrderDomainTest
+[INFO] Running lt.platform.order.OrderApiTest
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+09:59:53.856 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [lt.platform.order.OrderApiTest]: OrderApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+09:59:54.117 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration lt.platform.order.OrderApplication for test class lt.platform.order.OrderApiTest
+{"@timestamp":"2026-12-22T12:59:55.035471600Z","log":{"level":"INFO","logger":"lt.platform.order.OrderApiTest"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Starting OrderApiTest using Java 21.0.13.1 with PID 26392 (started by cygnus in C:\\Users\\cygnus\\proyectos\\lt_terraform\\services\\order)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:55.054606200Z","log":{"level":"INFO","logger":"lt.platform.order.OrderApiTest"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"No active profile set, falling back to 1 default profile: \"default\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:56.490523200Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Bootstrapping Spring Data JPA repositories in DEFAULT mode.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T12:59:56.620723400Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Finished Spring Data repository scanning in 108 ms. Found 2 JPA repository interfaces.","ecs":{"version":"8.11"}}
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of 
+the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: 
+https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically 
+(C:\Users\cygnus\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has 
+been appended
+{"@timestamp":"2026-12-22T13:00:01.279445100Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Starting...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:01.742368900Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.pool.HikariPool"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:order user=SA","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:01.749568700Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Start completed.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:01.849642800Z","log":{"level":"INFO","logger":"org.flywaydb.core.FlywayExecutor"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Database: jdbc:h2:mem:order (H2 2.3)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:01.948720500Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Schema history table \"PUBLIC\".\"flyway_schema_history\" does not exist yet","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:01.955238500Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbValidate"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Successfully validated 1 migration (execution time 00:00.032s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:01.974317200Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Creating Schema History table \"PUBLIC\".\"flyway_schema_history\" ...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:02.042579700Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Current version of schema \"PUBLIC\": << Empty Schema >>","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:02.072511800Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Migrating schema \"PUBLIC\" to version \"1 - init\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:02.137447200Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Successfully applied 1 migration to schema \"PUBLIC\", now at version v1 (execution time 00:00.012s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:02.700295200Z","log":{"level":"INFO","logger":"org.hibernate.jpa.internal.util.LogHelper"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000204: Processing PersistenceUnitInfo [name: default]","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:02.970024Z","log":{"level":"INFO","logger":"org.hibernate.Version"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000412: Hibernate ORM core version 6.6.53.Final","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:03.152324600Z","log":{"level":"INFO","logger":"org.hibernate.cache.internal.RegionFactoryInitiator"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000026: Second-level cache disabled","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:03.485251400Z","log":{"level":"INFO","logger":"org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"No LoadTimeWeaver setup: ignoring JPA class transformer","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:03.657719300Z","log":{"level":"INFO","logger":"org.hibernate.orm.connections.pooling"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH10001005: Database info:\n\tDatabase JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']\n\tDatabase driver: undefined/unknown\n\tDatabase version: 2.3.232\n\tAutocommit mode: undefined/unknown\n\tIsolation level: undefined/unknown\n\tMinimum pool size: undefined/unknown\n\tMaximum pool size: undefined/unknown","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:05.038597600Z","log":{"level":"INFO","logger":"org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:05.047921200Z","log":{"level":"INFO","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initialized JPA EntityManagerFactory for persistence unit 'default'","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:06.899104800Z","log":{"level":"INFO","logger":"org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Exposing 1 endpoint beneath base path ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:07.850717500Z","log":{"level":"INFO","logger":"org.springframework.boot.test.mock.web.SpringBootMockServletContext"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initializing Spring TestDispatcherServlet ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:07.851884400Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initializing Servlet ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:07.854200300Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Completed initialization in 1 ms","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:07.985111200Z","log":{"level":"INFO","logger":"lt.platform.order.OrderApiTest"},"process":{"pid":26392,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Started OrderApiTest in 13.621 seconds (process running for 15.751)","ecs":{"version":"8.11"}}
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.67 s -- in lt.platform.order.OrderApiTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] ------------------------< lt.platform:payment >-------------------------
+[INFO] Building payment 1.0.0                                            [7/10]
+[INFO]   from payment\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ payment ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ payment ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ payment ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ payment ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ payment ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running lt.platform.payment.application.ProcessPaymentTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.281 s -- in lt.platform.payment.application.ProcessPaymentTest
+[INFO] Running lt.platform.payment.domain.PaymentDomainTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in lt.platform.payment.domain.PaymentDomainTest
+[INFO] Running lt.platform.payment.PaymentTest
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+10:00:11.548 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [lt.platform.payment.PaymentTest]: PaymentTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+10:00:11.835 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration lt.platform.payment.PaymentApplication for test class lt.platform.payment.PaymentTest
+{"@timestamp":"2026-12-22T13:00:12.797593400Z","log":{"level":"INFO","logger":"lt.platform.payment.PaymentTest"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Starting PaymentTest using Java 21.0.13.1 with PID 25748 (started by cygnus in C:\\Users\\cygnus\\proyectos\\lt_terraform\\services\\payment)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:12.816757100Z","log":{"level":"INFO","logger":"lt.platform.payment.PaymentTest"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"No active profile set, falling back to 1 default profile: \"default\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:14.194832900Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Bootstrapping Spring Data JPA repositories in DEFAULT mode.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:14.319452Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Finished Spring Data repository scanning in 103 ms. Found 2 JPA repository interfaces.","ecs":{"version":"8.11"}}
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of 
+the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: 
+https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically 
+(C:\Users\cygnus\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has 
+been appended
+{"@timestamp":"2026-12-22T13:00:18.850314800Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Starting...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:19.273293600Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.pool.HikariPool"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:payment user=SA","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:19.273293600Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Start completed.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:19.385636300Z","log":{"level":"INFO","logger":"org.flywaydb.core.FlywayExecutor"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Database: jdbc:h2:mem:payment (H2 2.3)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:19.474667300Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Schema history table \"PUBLIC\".\"flyway_schema_history\" does not exist yet","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:19.483490400Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbValidate"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Successfully validated 1 migration (execution time 00:00.030s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:19.504000700Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Creating Schema History table \"PUBLIC\".\"flyway_schema_history\" ...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:19.573263700Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Current version of schema \"PUBLIC\": << Empty Schema >>","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:19.590136300Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Migrating schema \"PUBLIC\" to version \"1 - init\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:19.641513600Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Successfully applied 1 migration to schema \"PUBLIC\", now at version v1 (execution time 00:00.011s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:20.163081200Z","log":{"level":"INFO","logger":"org.hibernate.jpa.internal.util.LogHelper"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000204: Processing PersistenceUnitInfo [name: default]","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:20.436111500Z","log":{"level":"INFO","logger":"org.hibernate.Version"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000412: Hibernate ORM core version 6.6.53.Final","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:20.628372500Z","log":{"level":"INFO","logger":"org.hibernate.cache.internal.RegionFactoryInitiator"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000026: Second-level cache disabled","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:21.027951100Z","log":{"level":"INFO","logger":"org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"No LoadTimeWeaver setup: ignoring JPA class transformer","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:21.216414200Z","log":{"level":"INFO","logger":"org.hibernate.orm.connections.pooling"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH10001005: Database info:\n\tDatabase JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']\n\tDatabase driver: undefined/unknown\n\tDatabase version: 2.3.232\n\tAutocommit mode: undefined/unknown\n\tIsolation level: undefined/unknown\n\tMinimum pool size: undefined/unknown\n\tMaximum pool size: undefined/unknown","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:22.468381600Z","log":{"level":"INFO","logger":"org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:22.473380300Z","log":{"level":"INFO","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initialized JPA EntityManagerFactory for persistence unit 'default'","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:24.284552900Z","log":{"level":"INFO","logger":"org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Exposing 1 endpoint beneath base path ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:25.221706900Z","log":{"level":"INFO","logger":"org.springframework.boot.test.mock.web.SpringBootMockServletContext"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initializing Spring TestDispatcherServlet ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:25.223214500Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initializing Servlet ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:25.224226600Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Completed initialization in 1 ms","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:25.338581800Z","log":{"level":"INFO","logger":"lt.platform.payment.PaymentTest"},"process":{"pid":25748,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Started PaymentTest in 13.239 seconds (process running for 15.41)","ecs":{"version":"8.11"}}
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.99 s -- in lt.platform.payment.PaymentTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] ----------------------< lt.platform:notification >----------------------
+[INFO] Building notification 1.0.0                                       [8/10]
+[INFO]   from notification\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ notification ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ notification ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ notification ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ notification ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ notification ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running lt.platform.notification.application.RegisterPaymentProcessedTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.288 s -- in lt.platform.notification.application.RegisterPaymentProcessedTest
+[INFO] Running lt.platform.notification.domain.NotificationDomainTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in lt.platform.notification.domain.NotificationDomainTest
+[INFO] Running lt.platform.notification.NotificationTest
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+10:00:28.511 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [lt.platform.notification.NotificationTest]: NotificationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+10:00:28.784 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration lt.platform.notification.NotificationApplication for test class lt.platform.notification.NotificationTest
+{"@timestamp":"2026-12-22T13:00:29.700694700Z","log":{"level":"INFO","logger":"lt.platform.notification.NotificationTest"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Starting NotificationTest using Java 21.0.13.1 with PID 25132 (started by cygnus in C:\\Users\\cygnus\\proyectos\\lt_terraform\\services\\notification)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:29.715331700Z","log":{"level":"INFO","logger":"lt.platform.notification.NotificationTest"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"No active profile set, falling back to 1 default profile: \"default\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:31.152203900Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Bootstrapping Spring Data JPA repositories in DEFAULT mode.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:31.276909400Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Finished Spring Data repository scanning in 101 ms. Found 2 JPA repository interfaces.","ecs":{"version":"8.11"}}
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of 
+the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: 
+https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically 
+(C:\Users\cygnus\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has 
+been appended
+{"@timestamp":"2026-12-22T13:00:35.904042800Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Starting...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:36.307516700Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.pool.HikariPool"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:notification user=SA","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:36.313518200Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HikariPool-1 - Start completed.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:36.415938800Z","log":{"level":"INFO","logger":"org.flywaydb.core.FlywayExecutor"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Database: jdbc:h2:mem:notification (H2 2.3)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:36.503779400Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Schema history table \"PUBLIC\".\"flyway_schema_history\" does not exist yet","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:36.511299Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbValidate"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Successfully validated 1 migration (execution time 00:00.034s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:36.533843200Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Creating Schema History table \"PUBLIC\".\"flyway_schema_history\" ...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:36.631823200Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Current version of schema \"PUBLIC\": << Empty Schema >>","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:36.650709600Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Migrating schema \"PUBLIC\" to version \"1 - init\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:36.703866400Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Successfully applied 1 migration to schema \"PUBLIC\", now at version v1 (execution time 00:00.011s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:37.232017800Z","log":{"level":"INFO","logger":"org.hibernate.jpa.internal.util.LogHelper"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000204: Processing PersistenceUnitInfo [name: default]","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:37.416725900Z","log":{"level":"INFO","logger":"org.hibernate.Version"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000412: Hibernate ORM core version 6.6.53.Final","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:37.563531900Z","log":{"level":"INFO","logger":"org.hibernate.cache.internal.RegionFactoryInitiator"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000026: Second-level cache disabled","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:37.933508600Z","log":{"level":"INFO","logger":"org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"No LoadTimeWeaver setup: ignoring JPA class transformer","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:38.120521700Z","log":{"level":"INFO","logger":"org.hibernate.orm.connections.pooling"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH10001005: Database info:\n\tDatabase JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']\n\tDatabase driver: undefined/unknown\n\tDatabase version: 2.3.232\n\tAutocommit mode: undefined/unknown\n\tIsolation level: undefined/unknown\n\tMinimum pool size: undefined/unknown\n\tMaximum pool size: undefined/unknown","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:39.363611100Z","log":{"level":"INFO","logger":"org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:39.368075700Z","log":{"level":"INFO","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initialized JPA EntityManagerFactory for persistence unit 'default'","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:41.296612900Z","log":{"level":"INFO","logger":"org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Exposing 1 endpoint beneath base path ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:42.223992900Z","log":{"level":"INFO","logger":"org.springframework.boot.test.mock.web.SpringBootMockServletContext"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initializing Spring TestDispatcherServlet ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:42.223992900Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Initializing Servlet ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:42.226021300Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Completed initialization in 0 ms","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:42.335912200Z","log":{"level":"INFO","logger":"lt.platform.notification.NotificationTest"},"process":{"pid":25132,"thread":{"name":"main"}},"service":{"name":"service","node":{}},"message":"Started NotificationTest in 13.306 seconds (process running for 15.417)","ecs":{"version":"8.11"}}
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.98 s -- in lt.platform.notification.NotificationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] ---------------------< lt.platform:alert-webhook >----------------------
+[INFO] Building alert-webhook 1.0.0                                      [9/10]
+[INFO]   from alert-webhook\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ alert-webhook ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ alert-webhook ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ alert-webhook ---
+[INFO] skip non existing resourceDirectory C:\Users\cygnus\proyectos\lt_terraform\services\alert-webhook\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ alert-webhook ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ alert-webhook ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running lt.platform.webhook.WebhookTest
+10:00:44.709 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [lt.platform.webhook.WebhookTest]: WebhookTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+10:00:44.950 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration lt.platform.webhook.WebhookApplication for test class lt.platform.webhook.WebhookTest
+{"@timestamp":"2026-12-22T13:00:45.739598600Z","log":{"level":"INFO","logger":"lt.platform.webhook.WebhookTest"},"process":{"pid":14936,"thread":{"name":"main"}},"service":{"name":"alert-webhook","node":{}},"message":"Starting WebhookTest using Java 21.0.13.1 with PID 14936 (started by cygnus in C:\\Users\\cygnus\\proyectos\\lt_terraform\\services\\alert-webhook)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:45.756027500Z","log":{"level":"INFO","logger":"lt.platform.webhook.WebhookTest"},"process":{"pid":14936,"thread":{"name":"main"}},"service":{"name":"alert-webhook","node":{}},"message":"No active profile set, falling back to 1 default profile: \"default\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:48.833016100Z","log":{"level":"INFO","logger":"org.springframework.boot.test.mock.web.SpringBootMockServletContext"},"process":{"pid":14936,"thread":{"name":"main"}},"service":{"name":"alert-webhook","node":{}},"message":"Initializing Spring TestDispatcherServlet ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:48.834032500Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":14936,"thread":{"name":"main"}},"service":{"name":"alert-webhook","node":{}},"message":"Initializing Servlet ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:48.855156500Z","log":{"level":"INFO","logger":"org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver"},"process":{"pid":14936,"thread":{"name":"main"}},"service":{"name":"alert-webhook","node":{}},"message":"Exposing 1 endpoint beneath base path ''","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:48.866947500Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":14936,"thread":{"name":"main"}},"service":{"name":"alert-webhook","node":{}},"message":"Completed initialization in 29 ms","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-22T13:00:49.007874700Z","log":{"level":"INFO","logger":"lt.platform.webhook.WebhookTest"},"process":{"pid":14936,"thread":{"name":"main"}},"service":{"name":"alert-webhook","node":{}},"message":"Started WebhookTest in 3.795 seconds (process running for 5.391)","ecs":{"version":"8.11"}}
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of 
+the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: 
+https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically 
+(C:\Users\cygnus\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has 
+been appended
+{"@timestamp":"2026-12-22T13:00:50.400853700Z","log":{"level":"WARN","logger":"lt.platform.webhook.WebhookApplication"},"process":{"pid":14936,"thread":{"name":"main"}},"service":{"name":"alert-webhook","node":{}},"message":"ALERTA estado=firing nombre=ColaFallidos severidad=critical resumen=Hay mensajes fallidos","ecs":{"version":"8.11"}}
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.009 s -- in lt.platform.webhook.WebhookTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] ---------------------< lt.platform:queue-exporter >---------------------
+[INFO] Building queue-exporter 1.0.0                                    [10/10]
+[INFO]   from queue-exporter\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ queue-exporter ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ queue-exporter ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ queue-exporter ---
+[INFO] skip non existing resourceDirectory C:\Users\cygnus\proyectos\lt_terraform\services\queue-exporter\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ queue-exporter ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ queue-exporter ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running lt.platform.exporter.CollectorTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of 
+the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: 
+https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically 
+(C:\Users\cygnus\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has 
+been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.356 s -- in lt.platform.exporter.CollectorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for lt-services 1.0.0:
+[INFO] 
+[INFO] lt-services ........................................ SUCCESS [  0.004 s]
+[INFO] lt-common .......................................... SUCCESS [  5.305 s]
+[INFO] auth ............................................... SUCCESS [ 19.533 s]
+[INFO] user ............................................... SUCCESS [ 17.402 s]
+[INFO] product ............................................ SUCCESS [ 17.335 s]
+[INFO] order .............................................. SUCCESS [ 17.668 s]
+[INFO] payment ............................................ SUCCESS [ 16.978 s]
+[INFO] notification ....................................... SUCCESS [ 16.960 s]
+[INFO] alert-webhook ...................................... SUCCESS [  7.267 s]
+[INFO] queue-exporter ..................................... SUCCESS [  3.674 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:02 min
+[INFO] Finished at: 2026-12-22T10:00:54-03:00
+[INFO] ------------------------------------------------------------------------
+
+resultado: OK
+
+Nota: los 8 hallazgos de checkov (CKV_AWS_18/144/145, CKV2_AWS_61/62, CKV_K8S_15/35/43) están analizados y aceptados en docs/seguridad.md (sección Análisis estático); el resto de las verificaciones pasa.

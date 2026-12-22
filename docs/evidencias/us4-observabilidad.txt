@@ -1,0 +1,13 @@
+# Evidencia de observabilidad (SC-005): 5xx y servicio sin réplicas
+Corrida 1 sin resultado: Alertmanager no arrancaba (receptor "null" indefinido en su configuración); corregido en infra/modules/observability/main.tf.
+## Corrida 2
+09:54:10  Producto de prueba: f4d8cb83-1d0e-421a-9098-e8ae025b5eb6
+09:54:10  INICIO: product -> 0 réplicas (ServicioSinReplicas) y órdenes con 5xx (AltaTasaDeErrores5xx)
+09:54:10  orden 1 -> HTTP 502
+09:54:16  orden 2 -> HTTP 502
+09:54:22  orden 3 -> HTTP 502
+09:56:17  Fin de la espera: 127 s desde el inicio de la falla
+{"@timestamp":"2026-12-22T12:56:15.273350475Z","log":{"level":"WARN","logger":"lt.platform.webhook.WebhookApplication"},"process":{"pid":1,"thread":{"name":"http-nio-8080-exec-5"}},"service":{"name":"alert-webhook","version":"1.0.0","node":{}},"message":"ALERTA estado=firing nombre=AltaTasaDeErrores
+{"@timestamp":"2026-12-22T12:56:15.287798574Z","log":{"level":"WARN","logger":"lt.platform.webhook.WebhookApplication"},"process":{"pid":1,"thread":{"name":"http-nio-8080-exec-4"}},"service":{"name":"alert-webhook","version":"1.0.0","node":{}},"message":"ALERTA estado=firing nombre=ServicioSinReplic
+09:56:17  RESTAURANDO: product -> 2 réplicas
+product   2/2   2     2     4d16h

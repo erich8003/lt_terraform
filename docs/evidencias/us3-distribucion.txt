@@ -1,0 +1,31 @@
+Distribución de réplicas por zona - 2026-12-22T09:07:51
+NAME                             STATUS   ROLES           AGE     VERSION   ZONE
+lt-microservices-control-plane   Ready    control-plane   4d16h   v1.37.0   zone-a
+lt-microservices-worker          Ready    <none>          4d16h   v1.37.0   zone-a
+lt-microservices-worker2         Ready    <none>          4d16h   v1.37.0   zone-b
+
+NAME                            READY   STATUS    RESTARTS      AGE     IP                NODE                       NOMINATED NODE   READINESS GATES
+auth-84cc8c6789-2bp4b           1/1     Running   1 (10m ago)   4d14h   192.168.233.126   lt-microservices-worker2   <none>           <none>
+auth-84cc8c6789-wgb7h           1/1     Running   1 (10m ago)   4d14h   192.168.147.247   lt-microservices-worker    <none>           <none>
+notification-7b749f5dd6-629v9   1/1     Running   1 (10m ago)   4d14h   192.168.233.124   lt-microservices-worker2   <none>           <none>
+notification-7b749f5dd6-g8t8w   1/1     Running   1 (10m ago)   4d14h   192.168.233.67    lt-microservices-worker2   <none>           <none>
+notification-7b749f5dd6-k4rns   0/1     Running   0             5s      192.168.147.220   lt-microservices-worker    <none>           <none>
+order-5485d6b849-5tj6k          0/1     Running   0             5s      192.168.233.80    lt-microservices-worker2   <none>           <none>
+order-5485d6b849-5tklk          1/1     Running   1 (10m ago)   4d14h   192.168.147.240   lt-microservices-worker    <none>           <none>
+order-5485d6b849-fn49b          1/1     Running   1 (10m ago)   4d14h   192.168.147.251   lt-microservices-worker    <none>           <none>
+order-5485d6b849-mhtgd          0/1     Running   0             5s      192.168.233.92    lt-microservices-worker2   <none>           <none>
+payment-6f4bf975b7-5djw4        0/1     Running   0             5s      192.168.233.94    lt-microservices-worker2   <none>           <none>
+payment-6f4bf975b7-9sq98        1/1     Running   1 (10m ago)   4d14h   192.168.147.245   lt-microservices-worker    <none>           <none>
+payment-6f4bf975b7-wzzzt        1/1     Running   1 (10m ago)   4d14h   192.168.147.242   lt-microservices-worker    <none>           <none>
+product-8b4bb7dc6-qc2hg         1/1     Running   1 (10m ago)   4d14h   192.168.233.122   lt-microservices-worker2   <none>           <none>
+product-8b4bb7dc6-sd89q         1/1     Running   1 (10m ago)   4d14h   192.168.233.121   lt-microservices-worker2   <none>           <none>
+product-8b4bb7dc6-thghf         0/1     Running   0             5s      192.168.147.209   lt-microservices-worker    <none>           <none>
+user-b748b9548-29cn4            0/1     Running   0             20s     192.168.147.210   lt-microservices-worker    <none>           <none>
+user-b748b9548-79hwj            0/1     Running   0             20s     192.168.147.218   lt-microservices-worker    <none>           <none>
+user-b748b9548-kr8x7            1/1     Running   1 (10m ago)   4d14h   192.168.233.72    lt-microservices-worker2   <none>           <none>
+user-b748b9548-wqxll            1/1     Running   1 (10m ago)   4d14h   192.168.233.119   lt-microservices-worker2   <none>           <none>
+
+Réplicas por zona:
+  lt-microservices-control-plane (zone-a): 0 pods
+  lt-microservices-worker (zone-a): 9 pods
+  lt-microservices-worker2 (zone-b): 10 pods

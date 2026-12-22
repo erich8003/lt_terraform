@@ -145,21 +145,27 @@ spec:
         runAsGroup: 10001
         seccompProfile:
           type: RuntimeDefault
-      # Réplicas repartidas entre zonas lógicas y nodos (disponibilidad). ScheduleAnyway permite
-      # reprogramar en la zona restante si la otra cae.
+      # Réplicas repartidas entre zonas lógicas (obligatorio: DoNotSchedule) y entre nodos (preferente).
+      # Con ScheduleAnyway las réplicas podían quedar todas en una zona tras reinicios o escalado
+      # y la caída de esa zona dejaba el servicio sin réplicas. matchLabelKeys balancea cada
+      # ReplicaSet por separado, para que un rolling update no mezcle pods viejos y nuevos.
       topologySpreadConstraints:
         - maxSkew: 1
           topologyKey: topology.kubernetes.io/zone
-          whenUnsatisfiable: ScheduleAnyway
+          whenUnsatisfiable: DoNotSchedule
           labelSelector:
             matchLabels:
               app.kubernetes.io/name: product
+          matchLabelKeys:
+            - pod-template-hash
         - maxSkew: 1
           topologyKey: kubernetes.io/hostname
           whenUnsatisfiable: ScheduleAnyway
           labelSelector:
             matchLabels:
               app.kubernetes.io/name: product
+          matchLabelKeys:
+            - pod-template-hash
       containers:
         - name: product
           image: "lt/product:local"
@@ -170,14 +176,18 @@ spec:
           env:
             - name: SERVICE_NAME
               value: "product"
+          # Spring Boot + agente OTel tardan 1-3 min en arrancar con poca CPU: startupProbe evita que liveness lo mate
+          startupProbe:
+            httpGet: { path: /livez, port: http }
+            periodSeconds: 10
+            failureThreshold: 36
           readinessProbe:
             httpGet: { path: /readyz, port: http }
-            initialDelaySeconds: 25
             periodSeconds: 5
           livenessProbe:
             httpGet: { path: /livez, port: http }
-            initialDelaySeconds: 60
             periodSeconds: 10
+            failureThreshold: 3
           resources:
             limits:
               cpu: 500m

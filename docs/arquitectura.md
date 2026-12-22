@@ -99,8 +99,9 @@ flowchart LR
 ## Alta disponibilidad y escalado
 
 - 3 nodos kind: 1 control-plane + 2 workers en `zone-a` y `zone-b`.
-- Cada servicio tiene ≥ 2 réplicas repartidas por zona (`topologySpreadConstraints`), `PodDisruptionBudget` y HPA por CPU (2 → 4 réplicas).
-- Si cae un nodo de `zone-b`, las réplicas de `zone-a` siguen atendiendo y las demás se reprograman.
+- Cada servicio tiene ≥ 2 réplicas repartidas por zona (`topologySpreadConstraints` de zona obligatorio, `DoNotSchedule`, y balanceado por ReplicaSet con `matchLabelKeys`), `PodDisruptionBudget` y HPA por CPU (2 → 4 réplicas).
+- Si cae un nodo de `zone-b`, las réplicas de `zone-a` siguen atendiendo y las demás se reprograman. Medido: 50 de 60 respuestas correctas y una interrupción máxima de 46 s (`docs/evidencias/us3-zona.txt`).
+- Límite conocido: PostgreSQL, Redis y LocalStack son una sola instancia; si el nodo que los aloja cae, la API se interrumpe hasta que se reprograman (no hay Multi-AZ real de datos).
 
 ## Tabla de equivalencias (AWS → local gratuito)
 

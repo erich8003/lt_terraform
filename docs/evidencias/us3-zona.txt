@@ -1,0 +1,35 @@
+# Prueba de caída de zone-b (SC-004)
+
+## Corrida 1 (FALLÓ: 0/60, 295 s) — causa: réplicas con ScheduleAnyway quedaron todas en zone-b (product sin réplicas en zone-a).
+09:19:51  Respuestas 200 durante la caída de zone-b: 0 de 60; interrupción máxima observada: 295s (objetivo < 120 s)
+## Corrección: topologySpreadConstraints de zona con DoNotSchedule + matchLabelKeys=pod-template-hash (chart 1.0.2).
+
+## Corrida 2 (tras la corrección)
+09:36:57  Réplicas por nodo antes de la caída:
+auth-58755f5fd6-b8z6c           lt-microservices-worker
+auth-58755f5fd6-scn7f           lt-microservices-worker2
+notification-5cc74cd6dc-ddv4n   lt-microservices-worker
+notification-5cc74cd6dc-pkng7   lt-microservices-worker2
+order-6cfb65c7c8-7mkm5          lt-microservices-worker2
+order-6cfb65c7c8-vsqxx          lt-microservices-worker
+payment-6995bc796d-ncqnw        lt-microservices-worker2
+payment-6995bc796d-x88rx        lt-microservices-worker
+product-54fd8cb45-mcrmg         lt-microservices-worker
+product-54fd8cb45-nkmmc         lt-microservices-worker2
+user-6d4c85c649-w7fvm           lt-microservices-worker
+user-6d4c85c649-wfg5b           lt-microservices-worker2
+09:36:57  Deteniendo el nodo lt-microservices-worker2 (zone-b)
+09:39:51  Respuestas 200 durante la caída de zone-b: 50 de 60; interrupción máxima observada: 46s (objetivo < 120 s)
+auth-58755f5fd6-b8z6c           true   lt-microservices-worker
+auth-58755f5fd6-scn7f           true   lt-microservices-worker2
+notification-5cc74cd6dc-ddv4n   true   lt-microservices-worker
+notification-5cc74cd6dc-pkng7   true   lt-microservices-worker2
+order-6cfb65c7c8-7mkm5          true   lt-microservices-worker2
+order-6cfb65c7c8-vsqxx          true   lt-microservices-worker
+payment-6995bc796d-ncqnw        true   lt-microservices-worker2
+payment-6995bc796d-x88rx        true   lt-microservices-worker
+product-54fd8cb45-mcrmg         true   lt-microservices-worker
+product-54fd8cb45-nkmmc         true   lt-microservices-worker2
+user-6d4c85c649-w7fvm           true   lt-microservices-worker
+user-6d4c85c649-wfg5b           true   lt-microservices-worker2
+09:39:51  Restaurando el nodo

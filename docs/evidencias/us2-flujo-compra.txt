@@ -1,0 +1,177 @@
+﻿node.exe : (node:22488) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+En C:\Users\cygnus\AppData\Roaming\npm\newman.ps1: 24 Carácter: 5
++     & "node$exe"  "$basedir/node_modules/newman/bin/newman.js" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:22488) [D...ts.F_OK instead:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+LT Microservicios (local)
+
+□ Seguridad
+└ Sin token -> 401
+  GET https://localhost:8443/products [401 Unauthorized, 328B, 59ms]
+  √  Estado 401
+
+└ Token manipulado -> 401
+  GET https://localhost:8443/products [401 Unauthorized, 339B, 13ms]
+  √  Estado 401
+
+└ Token expirado / emisor y audiencia ajenos -> 401
+  GET https://localhost:8443/users/me [401 Unauthorized, 352B, 13ms]
+  √  Estado 401
+
+└ Ruta de pagos sin token -> 401
+  GET https://localhost:8443/payments/00000000-0000-0000-0000-000000000000 [401 Unauthorized, 328B, 7ms]
+  √  Estado 401
+
+□ Auth
+└ Registrar usuario -> 201
+  POST https://localhost:8443/auth/register [201 Created, 727B, 2.8s]
+  √  Estado 201
+
+└ Registro duplicado -> 409
+  POST https://localhost:8443/auth/register [409 Conflict, 682B, 46ms]
+  √  Estado 409
+
+└ Contraseña corta -> 422
+  POST https://localhost:8443/auth/register [422 Unprocessable Entity (WebDAV) (RFC 4918), 745B, 107ms]
+  √  Estado 422
+
+└ Login incorrecto -> 401
+  POST https://localhost:8443/auth/login [401 Unauthorized, 681B, 122ms]
+  √  Estado 401
+
+└ Login usuario -> token
+  POST https://localhost:8443/auth/login [200 OK, 1.27kB, 195ms]
+  √  Estado 200
+  √  Devuelve JWT
+
+└ Login administrador -> token
+  POST https://localhost:8443/auth/login [200 OK, 1.26kB, 191ms]
+  √  Estado 200
+
+□ Usuarios
+└ Mi perfil con token válido -> 200
+  GET https://localhost:8443/users/me [200 OK, 767B, 1343ms]
+  √  Estado 200
+  √  Perfil del usuario
+
+└ Actualizar teléfono -> 200
+  PATCH https://localhost:8443/users/me [200 OK, 776B, 372ms]
+  √  Estado 200
+  √  Teléfono guardado
+
+□ Productos
+└ Usuario normal no crea productos -> 403
+  POST https://localhost:8443/products [403 Forbidden, 668B, 918ms]
+  √  Estado 403
+
+└ Admin crea producto -> 201
+  POST https://localhost:8443/products [201 Created, 753B, 3.7s]
+  √  Estado 201
+
+└ Admin crea producto caro -> 201
+  POST https://localhost:8443/products [201 Created, 776B, 96ms]
+  √  Estado 201
+
+└ Listar productos -> 200
+  GET https://localhost:8443/products [200 OK, 2.18kB, 727ms]
+  √  Estado 200
+  √  Hay productos
+
+└ Ver producto -> 200
+  GET https://localhost:8443/products/358fbad1-b847-4404-9178-71cb46acd35f [200 OK, 749B, 21ms]
+  √  Estado 200
+
+└ Carga maliciosa bloqueada por el WAF -> 403
+  GET https://localhost:8443/products?q=<script>alert(1)</script> [403 Forbidden, 343B, 10ms]
+  √  Estado 403
+
+□ Órdenes
+└ Crear orden (café x2) -> 202
+  POST https://localhost:8443/orders [202 Accepted, 885B, 1302ms]
+  √  Estado 202
+  √  Estado CREATED y total 50
+
+└ Consultar orden hasta PAID
+  GET https://localhost:8443/orders/8feff6ac-f5d7-47a8-8069-852509ef93c3 [200 OK, 876B, 1611ms]
+  ┌
+  │ 'Using "postman.setNextRequest" is deprecated. Use "pm
+  │ .execution.setNextRequest()" instead.'
+  └
+
+Attempting to set next request to Consultar orden hasta PAID
+
+└ Consultar orden hasta PAID
+  GET https://localhost:8443/orders/8feff6ac-f5d7-47a8-8069-852509ef93c3 [200 OK, 875B, 728ms]
+  ┌
+  │ 'Using "postman.setNextRequest" is deprecated. Use "pm
+  │ .execution.setNextRequest()" instead.'
+  └
+
+Attempting to set next request to Consultar orden hasta PAID
+
+└ Consultar orden hasta PAID
+  GET https://localhost:8443/orders/8feff6ac-f5d7-47a8-8069-852509ef93c3 [200 OK, 871B, 22ms]
+  √  Orden PAID
+
+└ Listar mis órdenes -> 200
+  GET https://localhost:8443/orders [200 OK, 873B, 23ms]
+  √  Estado 200
+
+└ Orden con producto inexistente -> 422
+  POST https://localhost:8443/orders [422 Unprocessable Entity (WebDAV) (RFC 4918), 745B, 2.3s]
+  √  Estado 422
+
+└ Crear orden que supera 10000 -> 202
+  POST https://localhost:8443/orders [202 Accepted, 892B, 48ms]
+  √  Estado 202
+
+└ Consultar orden hasta PAYMENT_FAILED
+  GET https://localhost:8443/orders/f8079f74-23a8-409d-9faa-fe360e4f87aa [200 OK, 890B, 19ms]
+  √  Orden PAYMENT_FAILED
+
+□ Pagos
+└ Ver pago aprobado -> 200
+  GET https://localhost:8443/payments/8feff6ac-f5d7-47a8-8069-852509ef93c3 [200 OK, 764B, 486ms]
+  √  Estado 200
+  √  APPROVED
+
+└ Ver pago rechazado -> 200
+  GET https://localhost:8443/payments/f8079f74-23a8-409d-9faa-fe360e4f87aa [200 OK, 768B, 1175ms]
+  √  Estado 200
+  √  DECLINED
+
+└ Pago de otro usuario -> 404
+  GET https://localhost:8443/payments/8feff6ac-f5d7-47a8-8069-852509ef93c3 [404 Not Found, 672B, 25ms]
+  √  Estado 404
+
+□ Notificaciones
+└ Mis notificaciones -> 200
+  GET https://localhost:8443/notifications [200 OK, 1.47kB, 530ms]
+  √  Estado 200
+  √  ORDER_CREATED, PAYMENT_APPROVED y PAYMENT_DECLINED
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                30 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                30 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 3 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                36 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 29.1s                                       │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 6.92kB (approx)                            │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 636ms [min: 7ms, max: 3.7s, s.d.: 918ms] │
+└─────────────────────────────────────────────────────────────────┘
+US2 Flujo de compra completo (repetido tras los arreglos de HA y alarmas) - 2026-12-22T10:01:33

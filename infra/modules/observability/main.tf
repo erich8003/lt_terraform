@@ -290,7 +290,9 @@ resource "helm_release" "loki" {
   timeout    = 600
 
   values = [yamlencode({
-    loki     = { enabled = true, persistence = { enabled = false } }
+    # isDefault=false: el datasource predeterminado de Grafana es Prometheus; dos predeterminados
+    # hacen que Grafana no arranque ("Only one datasource per organization can be marked as default").
+    loki     = { enabled = true, isDefault = false, persistence = { enabled = false } }
     promtail = { enabled = true }
     grafana  = { enabled = false }
   })]
@@ -344,7 +346,9 @@ resource "helm_release" "stack" {
           group_interval  = "30s"
           repeat_interval = "1h"
         }
-        receivers = [{
+        # "null": el chart enruta Watchdog/InfoInhibitor a este receptor; si falta, Alertmanager
+        # rechaza la configuración y nunca arranca.
+        receivers = [{ name = "null" }, {
           name = "webhook-local"
           webhook_configs = [{
             url           = "http://alert-webhook.${var.namespace}.svc.cluster.local:8080/"
